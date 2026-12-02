@@ -12,6 +12,11 @@ const { startHueBridge } = require('./hue');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const TOKEN_FILE = path.join(__dirname, 'token.json');
 
+// Never let a stray socket/network error (e.g. the TV dropping off the LAN)
+// take the whole server down — the web UI and UPnP volume/mute must stay up.
+process.on('uncaughtException', (e) => console.error('[guard] uncaughtException:', e && e.message));
+process.on('unhandledRejection', (e) => console.error('[guard] unhandledRejection:', e && (e.message || e)));
+
 // ---- Token persistence -----------------------------------------------------
 function loadToken() {
   try {
@@ -34,6 +39,7 @@ const State = {
   lastError: null,
   reconnectTimer: null,
   reconnectDelay: 2000,
+  wantConnect: false,      // we hold a token and intend to stay connected (keep retrying)
 };
 
 const KEY_QUEUE = [];
@@ -56,6 +62,7 @@ function connectTV({ allowPairing = false } = {}) {
   }
   State.connecting = true;
   State.lastError = null;
+  if (State.token) State.wantConnect = true; // keep auto-reconnecting until told to stop
 
   const ws = new WebSocket(tvUrl(), { rejectUnauthorized: false });
   State.ws = ws;
@@ -86,10 +93,12 @@ function connectTV({ allowPairing = false } = {}) {
         + 'Check Settings > General > External Device Manager > Device Connection Manager.';
       State.connected = false;
       State.connecting = false;
+      State.wantConnect = false; // stop retrying — would re-prompt forever
       try { ws.close(); } catch {}
     } else if (msg.event === 'ms.channel.timeOut') {
       State.lastError = 'Pairing prompt timed out on the TV.';
       State.connecting = false;
+      State.wantConnect = false;
       try { ws.close(); } catch {}
     }
   });
@@ -100,14 +109,19 @@ function connectTV({ allowPairing = false } = {}) {
     State.connecting = false;
     State.ws = null;
     console.log('[TV] socket closed.');
-    // Only auto-reconnect once we actually hold a token (avoids prompt spam).
-    if (State.token && wasConnected) scheduleReconnect();
+    // Keep retrying whenever we hold a token and intend to stay connected —
+    // this survives the TV going to standby / dropping off the LAN (ENETUNREACH)
+    // and auto-recovers when it comes back. wantConnect is cleared only on
+    // unauthorized/timeout so we never spam the Allow prompt.
+    void wasConnected;
+    if (State.wantConnect) scheduleReconnect();
   });
 
   ws.on('error', (err) => {
     State.lastError = 'Socket error: ' + err.message;
     State.connecting = false;
     console.log('[TV] error:', err.message);
+    // Do not reconnect here; the 'close' that follows handles it via wantConnect.
   });
 }
 
@@ -276,7 +290,15 @@ const server = http.createServer(async (req, res) => {
     if (isNaN(v)) return send(res, 400, { ok: false, error: 'bad volume' });
     v = Math.max(0, Math.min(100, v));
     const r = await upnp.setVolume(v);
-    return send(res, 200, { ok: !r.err && !r.fault, volume: v, fault: r.fault || null, err: r.err || null });
+    const back = await upnp.getVolume();              // read back what the TV actually did
+    const actual = back.volume != null ? Number(back.volume) : null;
+    const applied = actual === v;
+    return send(res, 200, {
+      ok: !r.err && !r.fault && applied,
+      volume: actual, requested: v, applied,
+      fault: r.fault || null, err: r.err || back.err || null,
+      note: applied ? undefined : 'TV did not apply the change (is it on? audio set to TV Speaker?)',
+    });
   }
   if (req.method === 'POST' && (p === '/api/vol/up' || p === '/api/vol/down')) {
     const cur = await upnp.getVolume();
@@ -286,7 +308,15 @@ const server = http.createServer(async (req, res) => {
     let v = Number(cur.volume) + (p.endsWith('up') ? step : -step);
     v = Math.max(0, Math.min(100, v));
     const r = await upnp.setVolume(v);
-    return send(res, 200, { ok: !r.err && !r.fault, volume: v, fault: r.fault || null, err: r.err || null });
+    const back = await upnp.getVolume();
+    const actual = back.volume != null ? Number(back.volume) : null;
+    const applied = actual === v;
+    return send(res, 200, {
+      ok: !r.err && !r.fault && applied,
+      volume: actual, requested: v, applied,
+      fault: r.fault || null, err: r.err || back.err || null,
+      note: applied ? undefined : 'TV did not apply the change (is it on? audio set to TV Speaker?)',
+    });
   }
   if (req.method === 'POST' && p === '/api/mute') {
     const cur = await upnp.getMute();
