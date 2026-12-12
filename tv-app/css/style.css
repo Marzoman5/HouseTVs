@@ -1,0 +1,131 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05070b;
+  font-family: "Samsung One", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  cursor: none;
+}
+
+#stage { position: absolute; inset: 0; }
+
+/* Each slide is a layer; crossfade by toggling .show */
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+  will-change: opacity;
+}
+.layer.show { opacity: 1; }
+
+/* Blurred cover fill behind, so portrait/odd-ratio photos fill the 16:9 screen nicely.
+   Image is set inline on the element by JS (resolves relative to the page). */
+.layer .blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) brightness(0.45) saturate(1.1);
+  transform: scale(1.15);
+}
+
+/* The sharp photo, fully visible (contain) */
+.layer .pic {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Slow Ken Burns while a layer is showing */
+.layer.show .pic {
+  animation: kenburns 10s ease-out forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(1.0)   translate(0, 0); }
+  to   { transform: scale(1.085) translate(-1.2%, -1.2%); }
+}
+
+/* Bottom scrim for text legibility */
+#scrim {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 38%;
+  background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0));
+  pointer-events: none;
+}
+
+#overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 0 4.5vw 4vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+}
+
+#clock {
+  font-size: 7.2vw;
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+#date {
+  position: absolute;
+  left: 4.5vw;
+  bottom: calc(4vh - 0.2vw);
+  transform: translateY(130%);
+  font-size: 1.9vw;
+  font-weight: 300;
+  opacity: 0.85;
+}
+#caption {
+  font-size: 2.1vw;
+  font-weight: 300;
+  opacity: 0.0;
+  transition: opacity 0.8s ease;
+  max-width: 45vw;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#caption.show { opacity: 0.9; }
+
+#paused {
+  position: absolute;
+  top: 5vh; right: 5vw;
+  font-size: 3vw;
+  opacity: 0.85;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.8);
+}
+
+.hidden { display: none !important; }
+
+#empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.2vh;
+  background: radial-gradient(ellipse at center, #141a24 0%, #05070b 70%);
+}
+#empty .paw { font-size: 10vw; filter: grayscale(0.1); }
+#empty h1 { font-size: 3.4vw; font-weight: 300; letter-spacing: 0.02em; }
+#empty p { font-size: 1.6vw; font-weight: 300; opacity: 0.75; line-height: 1.6; }
+#empty code {
+  font-family: "Consolas", monospace;
+  background: rgba(255,255,255,0.08);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}

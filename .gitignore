@@ -4,3 +4,7 @@ config.json
 *.log
 npm-debug.log*
 .DS_Store
+
+# Tizen TV app build artifacts
+tv-app/.buildResult/
+tv-app/*.wgt
