@@ -8,3 +8,9 @@ npm-debug.log*
 # Tizen TV app build artifacts
 tv-app/.buildResult/
 tv-app/*.wgt
+
+# Personal photos + generated manifest stay local (not pushed to GitHub)
+tv-app/photos/*.jpg
+tv-app/photos/*.jpeg
+tv-app/photos/*.png
+tv-app/photos/manifest.js
