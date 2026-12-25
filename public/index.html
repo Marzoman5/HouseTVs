@@ -186,7 +186,13 @@ async function pollVol(){
     const mb=$('muteBtn'); if(mb) mb.textContent = v.mute ? '🔈 Unmute' : '🔇 Mute';
   }catch(e){}
 }
-async function app(id){ if(navigator.vibrate)navigator.vibrate(8); const r=await api('/api/app/launch',{appId:id}); if(!r.ok) flash(r.error||'launch failed'); }
+async function app(id){
+  const name = event.currentTarget.textContent;   // read before the first await
+  if(navigator.vibrate) navigator.vibrate(8);
+  flash('Opening '+name+'…');
+  const r = await api('/api/app/launch',{appId:id});
+  if(!r.ok) flash(name+': '+(r.error||'launch failed'));
+}
 async function pair(){ const r=await api('/api/pair'); flash(r.message||'pairing…'); }
 async function powerOn(){ const r=await api('/api/power-on'); flash(r.message||''); }
 async function sendText(){
