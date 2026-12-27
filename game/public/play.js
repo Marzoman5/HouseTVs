@@ -96,7 +96,7 @@
 
   function renderLobby() {
     $('lobbyList').innerHTML = playerRows(me.isHost);
-    $('youAre').innerHTML = 'Hi ' + esc(nm(pid)) + '!';
+    $('youAre').innerHTML = 'Hi ' + esc(nm(pid)) + '! <span style="font-size:16px;opacity:.6">&#9998;</span>';
     $('lobbySub').innerHTML = me.isHost ? 'You&rsquo;re the host. Use &#9650;&#9660; to set the seat order.' : 'Look at the TV &mdash; you&rsquo;re at the table!';
     var n = state.players.length;
     $('startBtn').style.display = me.isHost ? 'block' : 'none';
@@ -149,9 +149,20 @@
     var b = $('famoBtn'), left = coolUntil - Date.now();
     var myTurn = state.turn === pid;
     var hot = (me.hand.length === 1 && !me.called) || (myTurn && me.hand.length === 2 && me.playable.length && !me.preCalled && !me.drawnCardId);
-    var cls = '';
+    // someone else is on one card and hasn't called it: the button goes green
+    var catchable = null;
+    for (var i = 0; i < state.players.length; i++) {
+      var q = state.players[i];
+      if (q.id !== pid && q.count === 1 && !q.called) catchable = q;
+    }
+    var cls = '', label = 'FAMO!';
     if (left > 0) { cls = 'cool'; b.querySelector('.cd').textContent = Math.ceil(left / 1000) + 's'; }
-    else { b.querySelector('.cd').textContent = me.preCalled ? 'ready' : (me.hand.length === 1 && me.called ? 'called' : ''); if (hot) cls = 'hot'; }
+    else if (hot) { cls = 'hot'; b.querySelector('.cd').textContent = ''; }
+    else if (catchable) { cls = 'catch'; label = 'CATCH!'; b.querySelector('.cd').textContent = esc(catchable.name).slice(0, 9); }
+    else { b.querySelector('.cd').textContent = me.preCalled ? 'ready' : (me.hand.length === 1 && me.called ? 'called' : ''); }
+    b.querySelector('.t').textContent = label;
+    if (catchable && !famoState.alerted) { famoState.alerted = true; buzz([40, 40, 40]); }
+    if (!catchable) famoState.alerted = false;
     if (b.className.indexOf('burst') >= 0) cls += ' burst';
     b.className = cls;
   }
@@ -184,7 +195,7 @@
     for (var k = 0; k < n; k++) {
       var i = (start + k) % n, p = state.players[i];
       html += '<div class="o' + (p.id === state.turn ? ' now' : '') + (p.id === pid ? ' me' : '') + '"><span class="dot" style="background:' + CC.SEAT[i % 10] + '">' +
-        esc(p.name.charAt(0).toUpperCase()) + '</span>' + (p.id === pid ? 'You' : esc(p.name)) +
+        esc(p.name.charAt(0).toUpperCase()) + '</span>' + (p.id === pid ? 'You<span class="pen">&#9998;</span>' : esc(p.name)) +
         '<span class="n' + (p.count === 1 ? ' one' : '') + '">' + p.count + '</span></div>';
     }
     $('others').innerHTML = html;
@@ -219,6 +230,21 @@
     if ($('hostMenu').className.indexOf('on') >= 0) renderMenu();
   }
 
+  function askRename() {
+    var n = prompt('Change your name:', nm(pid));
+    if (n && n.trim()) {
+      n = n.trim().slice(0, 14);
+      try { localStorage.setItem(LS_NAME, n); } catch (e) {}
+      send({ t: 'rename', name: n });
+      toast('You are now ' + n, '#16b864', 1500);
+    }
+  }
+  $('others').addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== this && !(el.className && String(el.className).indexOf(' me') >= 0)) el = el.parentNode;
+    if (el && el !== this) askRename();
+  });
+  $('youAre').addEventListener('click', askRename);
   $('hand').addEventListener('click', function (e) {
     var el = e.target;
     while (el && el !== this && !(el.className && String(el.className).indexOf('slot') === 0)) el = el.parentNode;
