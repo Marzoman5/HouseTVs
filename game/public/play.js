@@ -104,6 +104,8 @@
     $('lobbySub').innerHTML = me.isHost ? 'You&rsquo;re the host. Use &#9650;&#9660; to set the seat order.' : 'Look at the TV &mdash; you&rsquo;re at the table!';
     var n = state.players.length;
     $('startBtn').style.display = me.isHost ? 'block' : 'none';
+    $('lobbyMenuBtn').style.display = me.isHost ? 'block' : 'none';
+    if ($('hostMenu').className.indexOf('on') >= 0) renderMenu();
     $('startBtn').disabled = n < 2;
     $('startBtn').textContent = n < 2 ? 'WAITING FOR PLAYERS' : 'START GAME (' + n + ' players)';
     $('lobbyWait').innerHTML = me.isHost ? (n < 2 ? 'Get someone else to scan the QR code on the TV' : 'Seat 1 goes first. Everyone in? Tap start!')
@@ -124,8 +126,33 @@
     }
   };
   $('musicBtn').onclick = function () { SFX.play('tap'); send({ t: 'music', on: !state.music }); };
+  var TRACKS = [['random', '&#127922; Random'], ['party', 'Party'], ['chill', 'Chill'], ['disco', 'Disco'], ['arcade', 'Arcade'], ['jazz', 'Jazz']];
+  var THEMES = [['random', '&#127922; Random'], ['classic', 'Classic'], ['royal', 'Royal'], ['casino', 'Casino'], ['midnight', 'Midnight'], ['beach', 'Beach']];
+  function chips(list, pick, now, kind) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i][0];
+      h += '<button class="chip' + (v === pick ? ' on' : '') + '" data-k="' + kind + '" data-v="' + v + '">' + list[i][1] +
+        (v === 'random' && pick === 'random' && now ? ' <small>(' + now + ')</small>' : '') + '</button>';
+    }
+    return h;
+  }
+  function onChip(e) {
+    var b = e.target;
+    while (b && b.tagName !== 'BUTTON' && b !== this) b = b.parentNode;
+    if (!b || b === this) return;
+    SFX.play('tap');
+    send({ t: 'style', kind: b.getAttribute('data-k'), value: b.getAttribute('data-v') });
+  }
+  $('trackChips').addEventListener('click', onChip);
+  $('themeChips').addEventListener('click', onChip);
+  $('lobbyMenuBtn').onclick = $('menuBtn').onclick;
   function renderMenu() {
     if (!state || !me) return;
+    $('trackChips').innerHTML = chips(TRACKS, state.trackPick, state.track, 'track');
+    $('themeChips').innerHTML = chips(THEMES, state.themePick, state.theme, 'theme');
+    var playing = state.phase === 'playing';
+    $('qrBtn').style.display = $('restartBtn').style.display = $('lobbyBtn').style.display = playing ? 'block' : 'none';
     $('qrBtn').textContent = state.joinOpen ? 'HIDE THE QR CODE' : 'ADD A PLAYER (show QR on TV)';
     $('qrBtn').className = 'big ' + (state.joinOpen ? 'grey' : 'yellow');
     $('musicBtn').textContent = 'TV MUSIC: ' + (state.music ? 'ON' : 'OFF');

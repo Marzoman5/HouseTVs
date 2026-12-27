@@ -55,6 +55,13 @@ function shuffle(a, rnd = Math.random) {
 
 const isNumber = (card) => /^[0-9]$/.test(card.value);
 
+const TRACKS = ['party', 'chill', 'disco', 'arcade', 'jazz'];
+const THEMES = ['classic', 'royal', 'casino', 'midnight', 'beach'];
+function pickOther(list, current, rnd) {
+  const opts = list.filter((x) => x !== current);
+  return opts[Math.floor((rnd ? rnd() : Math.random()) * opts.length)];
+}
+
 class Game {
   constructor(opts = {}) {
     this.rnd = opts.random || Math.random;
@@ -74,6 +81,9 @@ class Game {
     this.moves = [];          // last few moves, newest first, for the phones
     this.joinOpen = false;    // host reopened the QR during a round
     this.music = true;
+    // look and sound: the host picks one, or 'random' rolls a new one every round
+    this.trackPick = 'random'; this.themePick = 'random';
+    this.track = pickOther(TRACKS, null, this.rnd); this.theme = pickOther(THEMES, null, this.rnd);
     this.lastOneAt = -Infinity; // when someone last got down to one card
   }
 
@@ -161,6 +171,17 @@ class Game {
     return { ok: true };
   }
 
+  // kind: 'track' or 'theme'; value: one of TRACKS/THEMES or 'random'
+  setStyle(pid, kind, value) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can change that.' };
+    const list = kind === 'track' ? TRACKS : kind === 'theme' ? THEMES : null;
+    if (!list || (value !== 'random' && list.indexOf(value) < 0)) return { ok: false, error: 'Unknown choice.' };
+    this[kind + 'Pick'] = value;
+    this[kind] = value === 'random' ? pickOther(list, this[kind], this.rnd) : value;
+    if (kind === 'track') this.music = true;
+    return { ok: true };
+  }
+
   setMusic(pid, on) {
     if (pid !== this.hostId) return { ok: false, error: 'Only the host can change the music.' };
     this.music = !!on;
@@ -174,6 +195,8 @@ class Game {
     if (this.players.length < 2) return { ok: false, error: 'Need at least 2 players.' };
     this.round++;
     this.phase = 'playing';
+    if (this.trackPick === 'random' && this.round > 1) this.track = pickOther(TRACKS, this.track, this.rnd);
+    if (this.themePick === 'random' && this.round > 1) this.theme = pickOther(THEMES, this.theme, this.rnd);
     this.winner = null;
     this.drawn = null;
     this.dir = 1;
@@ -458,6 +481,7 @@ class Game {
       moves: this.moves,
       joinOpen: this.joinOpen,
       music: this.music,
+      track: this.track, theme: this.theme, trackPick: this.trackPick, themePick: this.themePick,
       graceLeft: Math.max(0, Math.round(GRACE_MS - (now - this.lastOneAt))),
     };
   }
@@ -489,4 +513,4 @@ function sortHand(h) {
   return h.slice().sort((a, b) => ORDER[a.color] - ORDER[b.color] || VORDER(a.value) - VORDER(b.value));
 }
 
-module.exports = { Game, buildDeck, COLORS, MAX_PLAYERS, GRACE_MS, COOLDOWN_MS };
+module.exports = { TRACKS, THEMES, Game, buildDeck, COLORS, MAX_PLAYERS, GRACE_MS, COOLDOWN_MS };

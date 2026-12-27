@@ -88,29 +88,73 @@
     try { S[name](now() + 0.01); } catch (e) {}
   }
 
-  // ---- background music: a bouncy 4-chord loop, scheduled ahead ----------------
-  var musicOn = false, nextBeat = 0, beat = 0, timer = null;
-  var BPM = 116, SPB = 60 / BPM;
-  var CHORDS = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]]; // C Am F G
-  var BASS = [131, 110, 87, 98];
-  var MEL = [784, 659, 784, 880, 784, 659, 587, 659, 523, 587, 659, 784, 698, 659, 587, 494];
+  // ---- background music: five styles, scheduled ahead --------------------------
+  // Each style plays one beat (a quarter note) at a time: few nodes per beat so the TV keeps up.
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function kick(t, peak) { osc('sine', 130, t, 0.14, peak || 0.6, 45, musicBus); }
+  function hat(t, peak, len) { noise(t, len || 0.04, peak || 0.16, 8000, 0, 4, musicBus); }
+  function snare(t, peak) { noise(t, 0.12, peak || 0.25, 1800, 900, 0.8, musicBus); }
+  var TRACKS = {
+    party: { bpm: 116, chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
+      mel: [79, 76, 79, 81, 79, 76, 74, 76, 72, 74, 76, 79, 77, 76, 74, 71],
+      beat: function (t, b, bar, step, SPB, ch) {
+        osc('triangle', hz(ch[0] - 24), t, SPB * 0.9, 0.5, 0, musicBus);
+        if (step % 2 === 0) kick(t); else hat(t);
+        osc('square', hz(ch[step % 3] + 12), t, SPB * 0.4, 0.07, 0, musicBus);
+        if (b % 2 === 0) osc('triangle', hz(this.mel[(b / 2) % 16]), t, SPB * 1.6, 0.13, 0, musicBus);
+      } },
+    chill: { bpm: 80, chords: [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 60, 64, 67]],
+      mel: [74, 0, 72, 69, 0, 67, 69, 0, 72, 74, 0, 76, 74, 0, 72, 0],
+      beat: function (t, b, bar, step, SPB, ch) {
+        if (step === 0) { for (var i = 1; i < 4; i++) osc('sine', hz(ch[i]), t, SPB * 3.8, 0.06, 0, musicBus); }
+        osc('sine', hz(ch[0] - 24), t, SPB * 0.95, 0.4, 0, musicBus);
+        if (step === 0 || step === 2) kick(t, 0.4); else snare(t, 0.12);
+        hat(t + SPB * 0.5, 0.06);
+        var n = this.mel[b % 16]; if (n) osc('sine', hz(n), t, SPB * 0.9, 0.09, 0, musicBus);
+      } },
+    disco: { bpm: 122, chords: [[57, 60, 64], [62, 65, 69], [55, 59, 62], [60, 64, 67]],
+      beat: function (t, b, bar, step, SPB, ch) {
+        kick(t, 0.55);
+        hat(t + SPB / 2, 0.22, 0.12);
+        osc('sawtooth', hz(ch[0] - 24), t, SPB * 0.4, 0.22, 0, musicBus);
+        osc('sawtooth', hz(ch[0] - 12), t + SPB / 2, SPB * 0.35, 0.18, 0, musicBus);
+        if (step === 1 || step === 3) { snare(t, 0.2); osc('square', hz(ch[1] + 12), t + SPB / 2, 0.12, 0.06, 0, musicBus); osc('square', hz(ch[2] + 12), t + SPB / 2, 0.12, 0.05, 0, musicBus); }
+      } },
+    arcade: { bpm: 140, chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]],
+      mel: [72, 76, 79, 84, 83, 79, 76, 74, 72, 74, 76, 77, 79, 77, 76, 74],
+      beat: function (t, b, bar, step, SPB, ch) {
+        osc('square', hz(ch[0] - 12), t, SPB * 0.45, 0.12, 0, musicBus);
+        osc('square', hz(ch[(step + 1) % 3] + 12), t + SPB / 2, SPB * 0.3, 0.05, 0, musicBus);
+        if (step % 2 === 0) kick(t, 0.4); else noise(t, 0.06, 0.18, 3000, 0, 1, musicBus);
+        osc('square', hz(this.mel[b % 16]), t, SPB * 0.8, 0.06, 0, musicBus);
+      } },
+    jazz: { bpm: 104, chords: [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 61, 64, 67]],
+      walk: [0, 3, 5, 7],
+      beat: function (t, b, bar, step, SPB, ch) {
+        osc('triangle', hz(ch[0] - 24 + this.walk[step]), t, SPB * 0.85, 0.45, 0, musicBus);
+        hat(t, 0.1, 0.18); hat(t + SPB * 0.66, 0.06, 0.08); // swung ride
+        if (step === 1 || step === 3) { osc('sine', hz(ch[1]), t, SPB * 0.5, 0.07, 0, musicBus); osc('sine', hz(ch[3]), t, SPB * 0.5, 0.06, 0, musicBus); }
+      } }
+  };
+  var musicOn = false, track = 'party', nextBeat = 0, beat = 0, timer = null;
   function scheduleBeat(t, b) {
+    var tr = TRACKS[track] || TRACKS.party, SPB = 60 / tr.bpm;
     var bar = Math.floor(b / 4) % 4, step = b % 4;
-    var ch = CHORDS[bar];
-    osc('triangle', BASS[bar], t, SPB * 0.9, 0.5, 0, musicBus);
-    if (step === 0 || step === 2) osc('sine', 120, t, 0.12, 0.6, 45, musicBus); // kick
-    else noise(t, 0.05, 0.18, 8000, 0, 4, musicBus); // hat
-    osc('square', ch[step % 3] * 2, t, SPB * 0.4, 0.07, 0, musicBus);
-    if (b % 2 === 0) osc('triangle', MEL[(b / 2) % MEL.length], t, SPB * 1.6, 0.13, 0, musicBus);
+    tr.beat(t, b, bar, step, SPB, tr.chords[bar]);
+    return SPB;
   }
   function tick() {
     var t = now();
     if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
     if (nextBeat < t) nextBeat = t + 0.05; // the TV stalled: pick up cleanly, don't fire a burst of late notes
-    while (nextBeat < t + 1.2) { scheduleBeat(nextBeat, beat); nextBeat += SPB; beat++; }
+    while (nextBeat < t + 1.2) { nextBeat += scheduleBeat(nextBeat, beat); beat++; }
   }
-  function music(on) {
+  function music(on, name) {
     if (!init()) return;
+    if (name && TRACKS[name] && name !== track) {
+      track = name;
+      if (musicOn) { beat = 0; nextBeat = Math.max(nextBeat, now() + 0.1); }
+    }
     if (on === musicOn) return;
     musicOn = on;
     var t = now();

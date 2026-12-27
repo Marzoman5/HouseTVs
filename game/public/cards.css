@@ -1,3 +1,5 @@
+/* Lilita One (SIL Open Font License 1.1, see fonts/LilitaOne-OFL.txt): one display face for TV and phones */
+@font-face { font-family: 'Famo Display'; src: url('/game/fonts/lilita-one.woff2') format('woff2'); font-weight: normal; font-style: normal; }
 /* Famo! card faces. Shared by the TV table and the phone.
    Chromium 47 safe: no CSS variables, grid, gap or inset. Size a card with font-size:
    a card is 5em x 7.5em. */

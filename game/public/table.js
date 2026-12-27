@@ -399,7 +399,9 @@
     $('center').style.display = lobby ? 'none' : 'block';
     $('qrPanel').style.display = !lobby && s.joinOpen ? 'block' : 'none';
     $('qrPanelUrl').textContent = s.joinUrl.replace(/^http:\/\//, '');
-    window.SFX.music(!!s.music);
+    window.SFX.music(!!s.music, s.track);
+    var tc = 'theme-' + (s.theme || 'classic');
+    if (document.body.className !== tc) document.body.className = tc;
     $('ring').style.opacity = s.phase === 'playing' ? 1 : 0;
     $('roundTag').textContent = s.round ? 'Round ' + s.round : '';
     if (lobby || (prev && prev.round !== s.round)) { history = []; }

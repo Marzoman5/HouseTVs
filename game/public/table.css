@@ -289,3 +289,30 @@ body { font-family: 'Segoe UI', 'Samsung One', 'Tizen Sans', Roboto, Arial, sans
 #winner { background: rgba(10, 8, 18, 0.94); border: 4px solid #b8894a; }
 #qrPanel { border-color: #b8894a; }
 #colorTag span { display: inline-block; padding: 4px 20px; border-radius: 22px; background: rgba(8, 6, 16, 0.82); font-size: 26px; text-shadow: none; }
+
+/* ==== display font ==== */
+#logo, #banner, #ovBig, #ovSmall, #scan, .seat .name, .seat .count, .seat .avatar, .seat .famotag, .seat .bubble, .seat .stamp,
+#colorTag, #winTitle, #winBoard, #qrPanel .qtitle, #pileCount, #roundTag {
+  font-family: 'Famo Display', 'Arial Black', Arial, sans-serif; font-weight: normal; }
+#banner { font-size: 58px; letter-spacing: 1px; }
+#logo { font-size: 62px; }
+.seat .name { font-size: 32px; padding: 5px 20px 7px; }
+#ovBig { font-size: 230px; }
+
+/* ==== table themes (host picks, or random each round) ==== */
+body.theme-royal #stage { background: radial-gradient(ellipse at 50% 50%, #1a2242 0%, #0c1026 55%, #05060f 100%); }
+body.theme-royal #felt { background: radial-gradient(ellipse at 50% 40%, #3768b8 0%, #1f4384 45%, #0e2148 100%); }
+body.theme-royal #glow { background: linear-gradient(180deg, #3b2216 0%, #2a170d 50%, #170b05 100%); box-shadow: 0 0 0 5px #e2bd63, 0 0 0 9px #2a170d, 0 50px 120px rgba(0, 0, 0, 0.85); }
+
+body.theme-casino #stage { background: radial-gradient(ellipse at 50% 50%, #2a1416 0%, #140909 55%, #060303 100%); }
+body.theme-casino #felt { background: radial-gradient(ellipse at 50% 40%, #b33246 0%, #7e1a2c 45%, #3e0914 100%); }
+body.theme-casino #glow { background: linear-gradient(180deg, #2b2b2b 0%, #161616 50%, #050505 100%); box-shadow: 0 0 0 5px #d4af37, 0 0 0 9px #111, 0 50px 120px rgba(0, 0, 0, 0.9); }
+
+body.theme-midnight #stage { background: radial-gradient(ellipse at 50% 50%, #1d1240 0%, #0c0720 55%, #04020c 100%); }
+body.theme-midnight #felt { background: radial-gradient(ellipse at 50% 40%, #5b3aa6 0%, #36206e 45%, #160b33 100%); }
+body.theme-midnight #glow { background: linear-gradient(180deg, #1c1636 0%, #120e24 50%, #08060f 100%); box-shadow: 0 0 0 5px #3ff0ff, 0 0 40px 10px rgba(63, 240, 255, 0.35), 0 50px 120px rgba(0, 0, 0, 0.9); }
+body.theme-midnight #qrBox, body.theme-midnight #winner, body.theme-midnight #qrPanel { border-color: #3ff0ff; }
+
+body.theme-beach #stage { background: linear-gradient(180deg, #23305a 0%, #3b2a55 60%, #5a3350 100%); }
+body.theme-beach #felt { background: radial-gradient(ellipse at 50% 40%, #3cc7bd 0%, #1f8f90 45%, #0d4f5a 100%); }
+body.theme-beach #glow { background: linear-gradient(180deg, #e0be86 0%, #b89058 50%, #7c5c30 100%); box-shadow: 0 0 0 5px #fff4dc, 0 0 0 9px #7c5c30, 0 50px 120px rgba(0, 0, 0, 0.7); }

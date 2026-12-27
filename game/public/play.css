@@ -180,3 +180,12 @@ h2 { font-size: 30px; margin: 18px 0 0; }
   border-radius: 16px; font-weight: 800; font-size: 17px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); transition: transform 0.25s; max-width: 90vw; text-align: center; }
 #toast.on { transform: translate(-50%, max(14px, env(safe-area-inset-top))); }
 #conn { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #c4143f; text-align: center; padding: 10px; font-weight: 700; display: none; }
+
+/* display font + host style pickers */
+.logo, #statusMain, .big, #famoBtn, #overTitle, #youAre, .modal h3, #toast { font-family: 'Famo Display', 'Arial Black', Arial, sans-serif; font-weight: normal; letter-spacing: 0.5px; }
+.chips { display: flex; flex-wrap: wrap; margin: 4px -4px 6px; }
+.chip { margin: 4px; padding: 9px 13px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.07);
+  color: #fff; font-family: 'Famo Display', 'Arial Black', Arial, sans-serif; font-size: 16px; }
+.chip.on { background: #ffd84d; color: #1a1236; border-color: #ffd84d; }
+.chip small { font-family: Arial, sans-serif; font-size: 12px; opacity: 0.75; }
+#hostMenu .sheet { max-height: 86vh; overflow-y: auto; }

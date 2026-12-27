@@ -14,7 +14,7 @@ const { Game } = require('./engine');
 
 const PUB = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 const AUTO_MOVE_MS = 3000; // a disconnected player's turn is taken after this
 
 function attachGame(server, { hostIp, port, log = console.log }) {
@@ -158,6 +158,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       case 'host': reply(s, game.makeHost(pid, String(m.target))); break;
       case 'qr': reply(s, game.setJoinOpen(pid, !!m.open)); break;
       case 'music': reply(s, game.setMusic(pid, !!m.on)); break;
+      case 'style': reply(s, game.setStyle(pid, String(m.kind), String(m.value))); break;
       case 'leave':
         game.removePlayer(pid);
         for (const [k, v] of tokens) if (v === pid) tokens.delete(k);
@@ -203,7 +204,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       res.end(qrSvg);
       return true;
     }
-    if (p.startsWith('/game/') && /^[a-z0-9_-]+\.(js|css|svg|png|html)$/i.test(p.slice(6))) {
+    if (p.startsWith('/game/') && /^(fonts\/)?[a-z0-9_-]+\.(js|css|svg|png|html|woff2)$/i.test(p.slice(6))) {
       serveFile(res, p.slice(6));
       return true;
     }
