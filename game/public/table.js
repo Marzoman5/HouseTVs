@@ -31,6 +31,9 @@
     $('ringInner').innerHTML = html;
   })();
 
+  // never play music while the table isn't on screen
+  document.addEventListener('visibilitychange', function () { if (document.hidden) window.SFX.music(false); else if (window.__lastState) window.SFX.music(!!window.__lastState.music, window.__lastState.track); });
+
   // ---- sound: shared synth in sfx.js ---------------------------------------------
   var SFX = { };
   ['card', 'join', 'draw', 'deal', 'turn', 'skip', 'reverse', 'big', 'wild', 'famo', 'catch', 'oops', 'one', 'win'].forEach(function (n) {
@@ -399,7 +402,7 @@
     $('center').style.display = lobby ? 'none' : 'block';
     $('qrPanel').style.display = !lobby && s.joinOpen ? 'block' : 'none';
     $('qrPanelUrl').textContent = s.joinUrl.replace(/^http:\/\//, '');
-    window.SFX.music(!!s.music, s.track);
+    window.SFX.music(!!s.music && !document.hidden, s.track);
     var tc = 'theme-' + (s.theme || 'classic');
     if (document.body.className !== tc) document.body.className = tc;
     $('ring').style.opacity = s.phase === 'playing' ? 1 : 0;

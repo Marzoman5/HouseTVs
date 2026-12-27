@@ -53,6 +53,15 @@
   }
   check();
 
+  // Leaving the app (Home, another app, TV input) quits it: a Tizen web app otherwise keeps
+  // running in the background and its music played over normal TV.
+  function quit() {
+    try { frame.src = 'about:blank'; } catch (e) {}
+    try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) quit(); });
+  document.addEventListener('webkitvisibilitychange', function () { if (document.webkitHidden) quit(); });
+
   // Back/Return exits the app (if anyone ever has a remote)
   document.addEventListener('keydown', function (e) {
     if (e.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (err) {} }
