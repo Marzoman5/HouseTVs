@@ -1,0 +1,7 @@
+/* Loader styles. The TV ignored an inline <style> block here, so keep CSS in this file. */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d0a24; cursor: none; }
+#table { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: none; background: #0d0a24; }
+#wait { position: absolute; top: 0; left: 0; right: 0; bottom: 0; color: #fff; font-family: sans-serif;
+        text-align: center; padding-top: 36vh; }
+#wait h1 { font-size: 6vw; margin: 0 0 2vh; letter-spacing: 0.2vw; }
+#wait p { font-size: 1.8vw; opacity: 0.75; margin: 0.6vh 0; }
