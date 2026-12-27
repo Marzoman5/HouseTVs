@@ -19,13 +19,33 @@ TV app "Famo!" ─────────┘  (tv-game/ : loader, shows /table)
 5. When someone empties their hand, the TV shows the winner. The host taps **PLAY AGAIN**.
 
 House rules: match colour, number or symbol · Wilds any time · +2/+4 make the next player draw and
-lose their turn (no stacking) · draw one card on your turn and you may play it if it fits ·
-"one card left" is announced automatically · a player whose phone drops off is auto-drawn after 25 s.
+lose their turn (no stacking) · draw one card on your turn and you may play it if it fits.
+
+**FAMO! button** (big round button on each phone):
+- Down to one card? Press it before anyone else. It turns **green** when pressing counts.
+  With 2 cards on your turn you can call it early.
+- Someone else on one card who hasn't called it? Your button turns green and reads **CATCH!**:
+  press it and they draw 1.
+- Pressing when nobody can be caught costs you 1 card, except in the 10 s after someone reaches
+  one card (so everyone mashing it at once is safe). One press per phone every 3 s.
+
+**Host menu** (⚙ on the host's phone; in the lobby the ⚙ MUSIC & TABLE button):
+seat order ▲▼, rename ✎ or remove ✕ anyone · ADD A PLAYER (QR back on the TV, joins mid-round with 7 cards) ·
+NEW ROUND (reshuffle) · BACK TO QR CODE / LOBBY · TV music on/off · music style (Party, Chill, Disco, Arcade, Jazz)
+and table (Classic, Royal, Casino, Midnight, Beach), each fixed or **Random** (a new one every round).
+
+Phones: tap your own chip ("You ✎") to rename yourself. Lost your seat (new browser, cleared data)?
+Scan again and type the same name to get your seat and cards back. A phone that leaves the game
+(app switched, screen locked, Wi-Fi drop) has its turn skipped after 3 s (it draws a card).
+
+Testing without the family: `node game/dev.js 3001` runs the game alone on port 3001
+(`http://127.0.0.1:3001/play`, `/table`); the live game on 3000 is untouched.
 
 ## What lives where
 - `game/engine.js` — rules (server-authoritative; hands never go to the TV).
 - `game/index.js` — WebSocket hub, QR code, routes `/play`, `/table`, `/game/*`. Mounted by `server.js`.
-- `game/public/` — `table.*` (TV, **ES5 + external CSS only**), `play.*` (phones), `cards.*` (shared card art).
+- `game/public/` — `table.*` (TV, **ES5 + external CSS only**), `play.*` (phones), `cards.*` (shared card art + font),
+  `sfx.js` (synthesized sound effects and the five music styles, no audio files), `fonts/` (Lilita One, SIL OFL 1.1).
 - `tv-game/` — the Tizen app: `index.html` + `js/loader.js` + `css/loader.css`, `config.xml`, `icon.png`.
   The game server address is in `tv-game/js/server.js`.
 
@@ -57,4 +77,9 @@ Package is about 160 KB. The icon is rendered from `tv-game/scripts/icon.html` w
   DevTools `Runtime.evaluate`. The table runs in the iframe's execution context (the 2nd one).
 - The CasperTV certificate **expires 2026-12-31**. If Famo! (or the Dog Frame) stops opening in January,
   renew the certificate and rerun the build script.
-- The TV volume was muted when tested, so the sound effects (tiny WebAudio synth) were not heard yet.
+- Sound and music were heard on the TV by the family on 2026-12-27 (music stuttered before the fix below).
+- The TV's GPU is weak: blur filters, animated `box-shadow` and margin-based shakes made it lag and the music
+  stutter. Animate only `transform` and `opacity`; draw glows as static gradients.
+- WebAudio on the TV: schedule music ~1 s ahead and resync after a stall instead of firing late notes.
+- The TV has no Arial Black / Arial Rounded; anything not in the page's own font falls back to the Samsung system font.
+- Restarting `node server.js` clears the game (players must rescan). Changes to `game/public/*` only need a TV reload.
