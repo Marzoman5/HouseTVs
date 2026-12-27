@@ -111,6 +111,9 @@
   $('menuClose').onclick = function () { $('hostMenu').className = 'modal'; };
   $('hostMenu').addEventListener('click', function (e) { if (e.target === this) this.className = 'modal'; });
   $('qrBtn').onclick = function () { SFX.play('tap'); send({ t: 'qr', open: !state.joinOpen }); };
+  $('restartBtn').onclick = function () {
+    if (confirm('Start a new round now? Everyone gets 7 new cards.')) { send({ t: 'restart' }); $('hostMenu').className = 'modal'; }
+  };
   $('musicBtn').onclick = function () { SFX.play('tap'); send({ t: 'music', on: !state.music }); };
   function renderMenu() {
     if (!state || !me) return;
@@ -319,7 +322,7 @@
         pid = null; me = null; token = null;
         try { localStorage.removeItem(LS_TOKEN); } catch (e) {}
         show('join');
-        $('joinMsg').innerHTML = msg.state && msg.state.phase !== 'lobby' && !msg.state.joinOpen ? 'A round is on &mdash; ask the host to tap &ldquo;Add a player&rdquo;.' : '';
+        $('joinMsg').innerHTML = msg.state && msg.state.phase !== 'lobby' && !msg.state.joinOpen ? 'Locked out? Type your same name to get your seat back. New? Ask the host to tap &ldquo;Add a player&rdquo;.' : '';
       } else if (msg.t === 'state') {
         state = msg.state; me = msg.me;
         if (me) render();
@@ -344,7 +347,12 @@
     };
   }
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && (!ws || ws.readyState > 1)) { retry = 800; connect(); }
+    // phones often keep a dead socket after sleeping: always reconnect fresh
+    if (!document.hidden) {
+      retry = 800;
+      if (ws) { ws.onclose = null; try { ws.close(); } catch (e) {} }
+      connect();
+    }
   });
   show('join');
   connect();

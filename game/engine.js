@@ -198,6 +198,15 @@ class Game {
     return { ok: true };
   }
 
+  // Host: throw away the current round and deal a fresh one right now.
+  restart(pid) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can restart.' };
+    if (this.phase === 'lobby') return this.start(pid);
+    this.phase = 'over';
+    this.round = Math.max(0, this.round);
+    return this.start(pid);
+  }
+
   backToLobby(pid) {
     if (pid !== this.hostId) return { ok: false, error: 'Only the host can do that.' };
     if (this.phase !== 'over') return { ok: false, error: 'Round not over.' };

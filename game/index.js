@@ -15,7 +15,7 @@ const { Game } = require('./engine');
 const PUB = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const AUTO_MOVE_MS = 25000; // a disconnected player's turn is taken after this
+const AUTO_MOVE_MS = 10000; // a disconnected player's turn is taken after this
 
 function attachGame(server, { hostIp, port, log = console.log }) {
   const joinUrl = `http://${hostIp}:${port}/play`;
@@ -100,6 +100,17 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       // Rejoin with the private token only: public ids are visible to every phone.
       let token = typeof m.token === 'string' ? m.token : null;
       let pid = token && tokens.has(token) && game.player(tokens.get(token)) ? tokens.get(token) : null;
+      // Lost the token (other browser, cleared storage)? Same name takes back an away seat.
+      if (!pid && m.name) {
+        const want = String(m.name).trim().toLowerCase();
+        const seat = game.players.find((p) => p.name.toLowerCase() === want && !isOnline(p.id));
+        if (seat) {
+          pid = seat.id;
+          for (const [k, v] of tokens) if (v === pid) tokens.delete(k);
+          token = crypto.randomBytes(16).toString('hex');
+          tokens.set(token, pid);
+        }
+      }
       if (!pid) {
         if (!m.name) { send(s.ws, { t: 'need-name', state: { ...game.publicState(), joinUrl } }); return; }
         pid = crypto.randomBytes(6).toString('hex');
@@ -123,6 +134,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       case 'draw': reply(s, game.draw(pid)); break;
       case 'keep': reply(s, game.keep(pid)); break;
       case 'lobby': reply(s, game.backToLobby(pid)); break;
+      case 'restart': reply(s, game.restart(pid)); break;
       case 'rename': game.rename(pid, m.name); break;
       case 'famo': {
         const r = game.famo(pid);
