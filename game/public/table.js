@@ -41,7 +41,7 @@
   // sparkles drifting up the background
   (function () {
     var h = '';
-    for (var i = 0; i < 26; i++) {
+    for (var i = 0; i < 12; i++) {
       h += '<i style="left:' + Math.round(Math.random() * 1920) + 'px;-webkit-animation-duration:' + (9 + Math.random() * 10).toFixed(1) +
         's;animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;-webkit-animation-delay:-' + (Math.random() * 15).toFixed(1) +
         's;animation-delay:-' + (Math.random() * 15).toFixed(1) + 's"></i>';
@@ -112,7 +112,7 @@
       el.style.left = Math.round(pos.x) + 'px';
       el.style.top = Math.round(pos.y - 70) + 'px';
       var av = el.querySelector('.avatar');
-      av.style.background = seatColor(i);
+      av.style.backgroundColor = seatColor(i);
       el.querySelector('.order').textContent = i + 1;
       el.querySelector('.init').innerHTML = esc((p.name.charAt(0) || '?').toUpperCase());
       el.querySelector('.name').innerHTML = esc(p.name);
@@ -176,8 +176,16 @@
     $('pileCount').textContent = state.pile ? state.pile + ' left' : '';
 
     var col = state.color;
-    $('glow').style.backgroundColor = col ? CC.HEX[col] : 'transparent';
-    $('glow').style.opacity = col ? 0.55 : 0;
+    // table felt tinted with the active colour: plain gradients, no blur (the TV can't afford blur)
+    if (col && $('glow').getAttribute('data-c') !== col) {
+      var h = CC.HEX[col], r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16);
+      var rgb = r + ',' + g + ',' + b;
+      $('glow').style.background = 'radial-gradient(ellipse at 50% 45%, rgba(' + rgb + ',0.55) 0%, rgba(' + rgb + ',0.22) 45%, rgba(20,14,50,0.85) 70%)';
+      $('glow').style.borderColor = 'rgba(' + rgb + ',0.9)';
+      $('glow').style.boxShadow = '0 0 0 10px rgba(' + rgb + ',0.18), 0 30px 80px rgba(0,0,0,0.6)';
+      $('glow').setAttribute('data-c', col);
+    }
+    $('glow').style.opacity = col ? 1 : 0;
     $('colorTag').innerHTML = col ? '<span style="color:' + CC.HEX[col] + '">' + CC.NAMES[col] + '</span>' : '';
     $('ring').className = state.dir === -1 ? 'ccw' : '';
   }
@@ -370,7 +378,7 @@
   }
   function confetti() {
     var c = $('confetti'), html = '', cols = ['#ff3d6e', '#ffc21a', '#1ed67a', '#3b7bff', '#fff', '#b78cff'];
-    for (var i = 0; i < 140; i++) {
+    for (var i = 0; i < 60; i++) {
       var x = Math.random() * 1920, d = 2.5 + Math.random() * 3, delay = Math.random() * 2.5;
       html += '<i style="left:' + x + 'px;background:' + cols[i % cols.length] + ';-webkit-animation-duration:' + d + 's;animation-duration:' + d +
         's;-webkit-animation-delay:' + delay + 's;animation-delay:' + delay + 's"></i>';

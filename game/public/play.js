@@ -73,7 +73,7 @@
         (p.id === state.hostId ? '<span class="tg">host</span>' : '') + (p.id === pid ? '<span class="tg">you</span>' : '') +
         (!p.connected ? '<span class="tg">away</span>' : '') + '</span>';
       if (editable) {
-        html += '<span class="ctl"><button data-a="up" data-p="' + p.id + '"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
+        html += '<span class="ctl"><button data-a="nm" data-p="' + p.id + '">&#9998;</button><button data-a="up" data-p="' + p.id + '"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
           '<button data-a="down" data-p="' + p.id + '"' + (i === n - 1 ? ' disabled' : '') + '>&#9660;</button>' +
           (p.id !== pid ? '<button class="rm" data-a="rm" data-p="' + p.id + '">&#10005;</button>' : '') + '</span>';
       }
@@ -89,6 +89,10 @@
     SFX.play('tap');
     if (a === 'up') send({ t: 'move', target: t, delta: -1 });
     else if (a === 'down') send({ t: 'move', target: t, delta: 1 });
+    else if (a === 'nm') {
+      var n = prompt('New name for ' + nm(t) + ':', nm(t));
+      if (n && n.trim()) send({ t: 'rename', target: t, name: n.trim().slice(0, 14) });
+    }
     else if (a === 'rm' && confirm('Remove ' + nm(t) + ' from the table? Their cards go back in the pile.')) send({ t: 'kick', target: t });
   }
   $('lobbyList').addEventListener('click', onListClick);
@@ -113,6 +117,11 @@
   $('qrBtn').onclick = function () { SFX.play('tap'); send({ t: 'qr', open: !state.joinOpen }); };
   $('restartBtn').onclick = function () {
     if (confirm('Start a new round now? Everyone gets 7 new cards.')) { send({ t: 'restart' }); $('hostMenu').className = 'modal'; }
+  };
+  $('lobbyBtn').onclick = function () {
+    if (state.phase !== 'playing' || confirm('End this round and go back to the QR code? Cards are thrown away; everyone stays seated.')) {
+      send({ t: 'lobby' }); $('hostMenu').className = 'modal';
+    }
   };
   $('musicBtn').onclick = function () { SFX.play('tap'); send({ t: 'music', on: !state.music }); };
   function renderMenu() {
@@ -157,7 +166,7 @@
     }
     var cls = '', label = 'FAMO!';
     if (left > 0) { cls = 'cool'; b.querySelector('.cd').textContent = Math.ceil(left / 1000) + 's'; }
-    else if (hot) { cls = 'hot'; b.querySelector('.cd').textContent = ''; }
+    else if (hot) { cls = 'hot'; label = 'FAMO!'; b.querySelector('.cd').textContent = me.hand.length === 1 ? 'call it!' : 'call early'; }
     else if (catchable) { cls = 'catch'; label = 'CATCH!'; b.querySelector('.cd').textContent = esc(catchable.name).slice(0, 9); }
     else { b.querySelector('.cd').textContent = me.preCalled ? 'ready' : (me.hand.length === 1 && me.called ? 'called' : ''); }
     b.querySelector('.t').textContent = label;
@@ -374,6 +383,7 @@
   }
   document.addEventListener('visibilitychange', function () {
     // phones often keep a dead socket after sleeping: always reconnect fresh
+    if (document.hidden) { send({ t: 'hidden', hidden: true }); return; }
     if (!document.hidden) {
       retry = 800;
       if (ws) { ws.onclose = null; try { ws.close(); } catch (e) {} }

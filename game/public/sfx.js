@@ -98,15 +98,16 @@
     var bar = Math.floor(b / 4) % 4, step = b % 4;
     var ch = CHORDS[bar];
     osc('triangle', BASS[bar], t, SPB * 0.9, 0.5, 0, musicBus);
-    noise(t + SPB / 2, 0.05, 0.25, 8000, 0, 4, musicBus);
-    if (step === 0 || step === 2) noise(t, 0.09, 0.35, 180, 60, 0.7, musicBus);
-    for (var i = 0; i < 2; i++) {
-      osc('square', ch[(step * 2 + i) % 3] * 2, t + i * SPB / 2, SPB * 0.4, 0.09, 0, musicBus);
-    }
+    if (step === 0 || step === 2) osc('sine', 120, t, 0.12, 0.6, 45, musicBus); // kick
+    else noise(t, 0.05, 0.18, 8000, 0, 4, musicBus); // hat
+    osc('square', ch[step % 3] * 2, t, SPB * 0.4, 0.07, 0, musicBus);
     if (b % 2 === 0) osc('triangle', MEL[(b / 2) % MEL.length], t, SPB * 1.6, 0.13, 0, musicBus);
   }
   function tick() {
-    while (nextBeat < now() + 0.3) { scheduleBeat(nextBeat, beat); nextBeat += SPB; beat++; }
+    var t = now();
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    if (nextBeat < t) nextBeat = t + 0.05; // the TV stalled: pick up cleanly, don't fire a burst of late notes
+    while (nextBeat < t + 1.2) { scheduleBeat(nextBeat, beat); nextBeat += SPB; beat++; }
   }
   function music(on) {
     if (!init()) return;
@@ -116,7 +117,7 @@
     musicBus.gain.cancelScheduledValues(t);
     musicBus.gain.setValueAtTime(musicBus.gain.value, t);
     musicBus.gain.linearRampToValueAtTime(on ? 0.22 : 0, t + 1.2);
-    if (on && !timer) { nextBeat = now() + 0.1; timer = setInterval(tick, 100); }
+    if (on && !timer) { nextBeat = now() + 0.1; timer = setInterval(tick, 300); }
     if (!on && timer) { var tm = timer; setTimeout(function () { if (!musicOn) clearInterval(tm); }, 1400); timer = null; }
   }
 

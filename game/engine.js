@@ -209,7 +209,7 @@ class Game {
 
   backToLobby(pid) {
     if (pid !== this.hostId) return { ok: false, error: 'Only the host can do that.' };
-    if (this.phase !== 'over') return { ok: false, error: 'Round not over.' };
+    if (this.phase === 'lobby') return { ok: true };
     this.phase = 'lobby';
     for (const p of this.players) p.hand = [];
     this.discard = [];

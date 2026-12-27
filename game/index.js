@@ -15,7 +15,7 @@ const { Game } = require('./engine');
 const PUB = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const AUTO_MOVE_MS = 10000; // a disconnected player's turn is taken after this
+const AUTO_MOVE_MS = 3000; // a disconnected player's turn is taken after this
 
 function attachGame(server, { hostIp, port, log = console.log }) {
   const joinUrl = `http://${hostIp}:${port}/play`;
@@ -41,7 +41,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
   }
 
   function isOnline(pid) {
-    for (const s of sockets) if (s.pid === pid && s.ws.readyState === WebSocket.OPEN) return true;
+    for (const s of sockets) if (s.pid === pid && !s.hidden && s.ws.readyState === WebSocket.OPEN) return true;
     return false;
   }
 
@@ -86,7 +86,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       s.ws.isAlive = false;
       try { s.ws.ping(); } catch {}
     }
-  }, 15000);
+  }, 4000);
   pinger.unref();
 
   function reply(s, r) { if (r && r.ok === false) send(s.ws, { t: 'error', error: r.error }); }
@@ -135,7 +135,18 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       case 'keep': reply(s, game.keep(pid)); break;
       case 'lobby': reply(s, game.backToLobby(pid)); break;
       case 'restart': reply(s, game.restart(pid)); break;
-      case 'rename': game.rename(pid, m.name); break;
+      case 'rename':
+        // anyone renames themselves; the host can rename anybody
+        if (m.target && m.target !== pid) {
+          if (pid !== game.hostId) { reply(s, { ok: false, error: 'Only the host can rename other players.' }); break; }
+          game.rename(String(m.target), m.name);
+        } else game.rename(pid, m.name);
+        break;
+      case 'hidden':
+        // phone app went to the background (or came back): away players get skipped after 3 s
+        s.hidden = !!m.hidden;
+        game.player(pid).connected = isOnline(pid); // not setConnected: a quick app switch shouldn't move host
+        break;
       case 'famo': {
         const r = game.famo(pid);
         if (r.ok) send(s.ws, { t: 'famo', result: r.result, msg: r.msg });

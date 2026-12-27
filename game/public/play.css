@@ -140,7 +140,8 @@ h2 { font-size: 30px; margin: 18px 0 0; }
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); box-shadow: 0 7px 0 #7a0a2e, 0 10px 24px rgba(255, 61, 110, 0.45);
   transition: transform 0.07s, box-shadow 0.07s; }
 #famoBtn:active { transform: translateY(5px); box-shadow: 0 2px 0 #7a0a2e, 0 4px 12px rgba(255, 61, 110, 0.45); }
-#famoBtn.hot { animation: hot 0.7s ease-in-out infinite; }
+#famoBtn.hot, #famoBtn.catch { background: radial-gradient(circle at 35% 30%, #9dffc6, #19c46a 45%, #0b7a3e 100%); box-shadow: 0 7px 0 #075a2c, 0 0 30px rgba(40, 230, 120, 0.8); animation: hotg 0.6s ease-in-out infinite; }
+#famoBtn:not(.hot):not(.catch):not(.cool) { filter: saturate(0.35) brightness(0.8); }
 @keyframes hot { 50% { box-shadow: 0 7px 0 #7a0a2e, 0 0 0 10px rgba(255, 216, 77, 0.55), 0 0 40px rgba(255, 216, 77, 0.9); transform: scale(1.06); } }
 #famoBtn.catch { background: radial-gradient(circle at 35% 30%, #9dffc6, #19c46a 45%, #0b7a3e 100%); box-shadow: 0 7px 0 #075a2c, 0 0 30px rgba(40, 230, 120, 0.8);
   animation: hotg 0.6s ease-in-out infinite; }
