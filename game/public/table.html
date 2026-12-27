@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, user-scalable=no">
+  <title>Famo! - Table</title>
+  <!-- External CSS only: the TV ignored an inline <style> block in the loader. -->
+  <link rel="stylesheet" href="/game/cards.css">
+  <link rel="stylesheet" href="/game/table.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+    <div id="glow"></div>
+    <div id="ring"><div id="ringInner"></div></div>
+
+    <div id="logo"><span class="l1">FA</span><span class="l2">MO</span><span class="l3">!</span></div>
+    <div id="roundTag"></div>
+    <div id="banner"></div>
+
+    <!-- lobby centre -->
+    <div id="lobby">
+      <div id="qrBox"><img id="qr" alt=""></div>
+      <div id="scan">Scan to join!</div>
+      <div id="url"></div>
+      <div id="lobbyHint"></div>
+    </div>
+
+    <!-- game centre -->
+    <div id="center">
+      <div id="pile"></div>
+      <div id="pileCount"></div>
+      <div id="discard"></div>
+      <div id="colorTag"></div>
+    </div>
+
+    <div id="seats"></div>
+    <div id="fx"></div>
+    <div id="overlay"><div id="ovBig"></div><div id="ovSmall"></div></div>
+    <div id="winner"><div id="winTitle"></div><div id="winSub"></div><div id="winBoard"></div><div id="winHint"></div></div>
+    <div id="confetti"></div>
+    <div id="offline">Reconnecting to the game server&hellip;</div>
+  </div>
+  <script src="/game/cards.js"></script>
+  <script src="/game/table.js"></script>
+</body>
+</html>

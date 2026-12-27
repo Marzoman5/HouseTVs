@@ -1,0 +1,82 @@
+/* Famo! card faces. Shared by the TV table and the phone.
+   Chromium 47 safe: no CSS variables, grid, gap or inset. Size a card with font-size:
+   a card is 5em x 7.5em. */
+.card {
+  position: relative;
+  display: inline-block;
+  width: 5em; height: 7.5em;
+  border-radius: 0.7em;
+  box-sizing: border-box;
+  border: 0.22em solid #fff;
+  box-shadow: 0 0.25em 0.7em rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color: #fff;
+  font-family: 'Arial Black', 'Arial', sans-serif;
+  font-weight: 900;
+  vertical-align: top;
+  -webkit-user-select: none; user-select: none;
+}
+.card.red    { background: -webkit-linear-gradient(315deg, #ff6b6f, #d81d4c); background: linear-gradient(135deg, #ff6b6f, #d81d4c); }
+.card.yellow { background: -webkit-linear-gradient(315deg, #ffe066, #ff9f1a); background: linear-gradient(135deg, #ffe066, #ff9f1a); }
+.card.green  { background: -webkit-linear-gradient(315deg, #5ce69a, #0e9c55); background: linear-gradient(135deg, #5ce69a, #0e9c55); }
+.card.blue   { background: -webkit-linear-gradient(315deg, #5cbcff, #2650f5); background: linear-gradient(135deg, #5cbcff, #2650f5); }
+.card.wild   { background: -webkit-linear-gradient(315deg, #3a3357, #121022); background: linear-gradient(135deg, #3a3357, #121022); }
+
+/* soft shine across the face */
+.card .shine {
+  position: absolute; left: -30%; top: -30%; width: 160%; height: 60%;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-transform: rotate(-18deg); transform: rotate(-18deg);
+}
+/* the white gem in the middle */
+.card .gem {
+  position: absolute; left: 50%; top: 50%;
+  width: 3.1em; height: 3.1em; margin: -1.55em 0 0 -1.55em;
+  background: #fff; border-radius: 0.65em;
+  -webkit-transform: rotate(45deg); transform: rotate(45deg);
+  box-shadow: inset 0 -0.2em 0 rgba(0, 0, 0, 0.12);
+}
+.card .mid {
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 2.6em; margin-top: -1.3em;
+  text-align: center; font-size: 1em; line-height: 2.6em;
+}
+.card .mid .num { font-size: 2.3em; line-height: 1.13em; letter-spacing: -0.04em; }
+.card .mid svg { width: 2.3em; height: 2.3em; margin-top: 0.15em; }
+.card.red .mid    { color: #d81d4c; }
+.card.yellow .mid { color: #f08a00; }
+.card.green .mid  { color: #0e9c55; }
+.card.blue .mid   { color: #2650f5; }
+.card.wild .mid   { color: #fff; }
+.card.wild .gem   { background: transparent; box-shadow: none; }
+.card .corner {
+  position: absolute; font-size: 0.95em; line-height: 1em;
+  text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.35);
+}
+.card .corner svg { width: 1.1em; height: 1.1em; }
+.card .corner.tl { left: 0.35em; top: 0.3em; }
+.card .corner.br { right: 0.35em; bottom: 0.3em; -webkit-transform: rotate(180deg); transform: rotate(180deg); }
+.card .wildgem { position: absolute; left: 50%; top: 50%; width: 3.6em; height: 3.6em; margin: -1.8em 0 0 -1.8em; }
+.card .plus4 {
+  position: absolute; left: 0; right: 0; top: 50%; margin-top: -0.62em; text-align: center;
+  font-size: 1.9em; line-height: 1.24em; color: #fff;
+  text-shadow: 0 0.06em 0 #000, 0 0 0.3em rgba(0, 0, 0, 0.6);
+}
+
+/* card back */
+.card.back {
+  background: -webkit-linear-gradient(315deg, #4b2fb5, #1a0f52); background: linear-gradient(135deg, #4b2fb5, #1a0f52);
+}
+.card.back .ring {
+  position: absolute; left: 50%; top: 50%; width: 3.4em; height: 5.6em; margin: -2.8em 0 0 -1.7em;
+  border-radius: 1.7em; border: 0.18em solid rgba(255, 255, 255, 0.85);
+  -webkit-transform: rotate(18deg); transform: rotate(18deg);
+}
+.card.back .logo {
+  position: absolute; left: 0; right: 0; top: 50%; margin-top: -0.8em; text-align: center;
+  font-size: 1.5em; line-height: 0.8em; letter-spacing: 0.02em;
+  -webkit-transform: rotate(-12deg); transform: rotate(-12deg);
+}
+.card.back .logo b { display: block; }
+.card.back .logo .c1 { color: #ffe066; }
+.card.back .logo .c2 { color: #5cbcff; }
