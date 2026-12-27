@@ -8,6 +8,7 @@ const WebSocket = require('ws');
 const upnp = require('./upnp');
 const { startAlexaBridge, lanIpForSubnet } = require('./alexa');
 const { startHueBridge } = require('./hue');
+const { attachGame } = require('./game');
 
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const TOKEN_FILE = path.join(__dirname, 'token.json');
@@ -236,6 +237,8 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
 
+  if (gameHub && gameHub.handleHttp(req, res, p)) return;
+
   if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
     const html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'));
     return send(res, 200, html, 'text/html');
@@ -348,6 +351,14 @@ const server = http.createServer(async (req, res) => {
 
   return send(res, 404, { error: 'not found' });
 });
+
+// Famo! card game for the TV (game/): phones join at /play, TV shows /table.
+let gameHub = null;
+try {
+  gameHub = attachGame(server, { hostIp: lanIpForSubnet(CONFIG.tvIp), port: CONFIG.serverPort });
+} catch (e) {
+  console.log('Famo! game failed to start: ' + e.message);
+}
 
 server.listen(CONFIG.serverPort, '0.0.0.0', () => {
   console.log(`HomeTV controller on http://0.0.0.0:${CONFIG.serverPort}`);
