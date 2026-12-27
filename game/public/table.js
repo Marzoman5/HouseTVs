@@ -83,7 +83,9 @@
   function layoutSeats() {
     var ps = state.players, n = ps.length;
     for (var i = 0; i < n; i++) {
-      var a = (-90 + (360 / Math.max(n, 1)) * i) * Math.PI / 180;
+      var step = 360 / Math.max(n, 1);
+      // even counts: rotate half a step so no seat sits at the bottom centre (off-screen) or over the QR
+      var a = (-90 + step * i + (n % 2 === 0 ? step / 2 : 0)) * Math.PI / 180;
       seatPos[ps[i].id] = { x: CX + RX * Math.cos(a), y: CY + RY * Math.sin(a) };
     }
   }
