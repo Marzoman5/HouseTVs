@@ -1,0 +1,102 @@
+{
+  "protocol": 1,
+  "commands": [
+    {"name": "sys.hello", "doc": "Who the robot is. Send it first, and again after 5 s of silence: until then everything else is refused.", "args": []},
+    {"name": "sys.status", "doc": "Uptime, memory, battery, Wi-Fi and firmware slot.", "args": []},
+    {"name": "sys.beat", "doc": "Keep-alive. Any command counts; after 5 s of silence the robot stops sound and relaxes its head.", "args": []},
+    {"name": "sys.token", "doc": "The secret for Wi-Fi access. Also turns on the Wi-Fi server until the next restart.", "usb_only": true, "args": []},
+    {"name": "sys.reboot", "doc": "Restart the robot.", "args": []},
+    {"name": "sys.off", "doc": "Switch the robot off. Only its power button or plugging USB power in again starts it.", "args": []},
+
+    {"name": "face.emotion", "doc": "Change expression.", "args": [
+      {"name": "name", "type": "enum", "options": ["neutral", "happy", "angry", "sad", "doubt", "sleepy"]}]},
+    {"name": "face.look", "doc": "Move the eyes only. 0,0 is straight ahead; positive x is the viewer's right, positive y is down.", "args": [
+      {"name": "x", "type": "int", "min": -100, "max": 100},
+      {"name": "y", "type": "int", "min": -100, "max": 100}]},
+    {"name": "face.mouth", "doc": "Open the mouth. Used for lip sync.", "args": [
+      {"name": "open", "type": "int", "min": 0, "max": 100}]},
+    {"name": "face.say", "doc": "Show text along the bottom of the face, up to five lines. Empty text clears it.", "args": [
+      {"name": "text", "type": "string", "max": 240}]},
+    {"name": "face.alive", "doc": "Turn blinking on or off.", "args": [
+      {"name": "on", "type": "bool"}]},
+    {"name": "face.brightness", "doc": "Screen brightness.", "args": [
+      {"name": "level", "type": "int", "min": 5, "max": 100}]},
+    {"name": "face.snapshot", "doc": "A JPEG of what is drawn on the screen, sent as data.chunk events. It proves the drawing, not the panel.", "args": []},
+
+    {"name": "screen.draw", "doc": "Send rows of a 320x240 picture: base64 of whole rows, 16-bit RGB565, low byte first. Nothing changes on the screen until screen.show. Rows stay until replaced or the robot restarts.", "args": [
+      {"name": "y", "type": "int", "min": 0, "max": 239},
+      {"name": "rows", "type": "string", "max": 8000}]},
+    {"name": "screen.show", "doc": "Show the picture over the face, or put the face back. The face also comes back when the PC goes quiet.", "args": [
+      {"name": "on", "type": "bool"}]},
+
+    {"name": "head.move", "doc": "Turn the head. Degrees; positive yaw is the robot's right (M5Stack's convention), higher pitch looks up. Speed is the top speed in degrees per second: 80 is natural, 10 is a slow drift. It eases in and out, so a move takes about 3 times angle / speed. It always turns by way of the front.", "args": [
+      {"name": "yaw", "type": "int", "min": -180, "max": 180},
+      {"name": "pitch", "type": "int", "min": 5, "max": 85},
+      {"name": "speed", "type": "int", "min": 5, "max": 200, "default": 80}]},
+    {"name": "head.get", "doc": "Where the head really is. blocked: something was in the way and it stopped.", "args": []},
+    {"name": "head.relax", "doc": "Stop and let the head go limp.", "args": []},
+
+    {"name": "lights.set", "doc": "Fade the base lights to a colour.", "args": [
+      {"name": "side", "type": "enum", "options": ["both", "left", "right"], "default": "both"},
+      {"name": "r", "type": "int", "min": 0, "max": 168},
+      {"name": "g", "type": "int", "min": 0, "max": 168},
+      {"name": "b", "type": "int", "min": 0, "max": 168},
+      {"name": "ms", "type": "int", "min": 0, "max": 5000, "default": 300}]},
+
+    {"name": "sound.volume", "doc": "Speaker volume. Each step is half a decibel; 100 is the most the amplifier gives, 0 is silent. Not saved.", "args": [
+      {"name": "level", "type": "int", "min": 0, "max": 100}]},
+    {"name": "sound.tone", "doc": "Play a tone.", "args": [
+      {"name": "hz", "type": "int", "min": 100, "max": 8000},
+      {"name": "ms", "type": "int", "min": 20, "max": 3000},
+      {"name": "level", "type": "int", "min": 1, "max": 100, "default": 40}]},
+    {"name": "sound.write", "doc": "Queue speech: base64 of 16-bit mono PCM at 24000 Hz. The reply says how much is queued; refused when full.", "args": [
+      {"name": "pcm", "type": "string", "max": 8000}]},
+    {"name": "sound.stop", "doc": "Stop sound now and drop what is queued.", "args": []},
+    {"name": "mic.start", "doc": "Stream the microphone as mic.audio events. channels 4 is everything the chip hears, interleaved. gain is in dB; 37 is the chip's most. Input 2 is the speaker's own signal, for taking the robot's voice out of what it hears; own_gain is for that one.", "args": [
+      {"name": "channels", "type": "int", "min": 1, "max": 4, "default": 1},
+      {"name": "gain", "type": "int", "min": 0, "max": 37, "default": 12},
+      {"name": "own_gain", "type": "int", "min": 0, "max": 37, "default": 12}]},
+    {"name": "mic.stop", "doc": "Stop the microphone stream.", "args": []},
+
+    {"name": "camera.photo", "doc": "Take a 320x240 JPEG, sent as data.chunk events.", "args": [
+      {"name": "quality", "type": "int", "min": 10, "max": 95, "default": 80}]},
+
+    {"name": "sensors.read", "doc": "Light, proximity, motion, compass and base battery. A part that did not answer is null.", "args": []},
+    {"name": "ir.send", "doc": "Send a NEC infrared code.", "args": [
+      {"name": "address", "type": "int", "min": 0, "max": 65535},
+      {"name": "command", "type": "int", "min": 0, "max": 65535}]},
+    {"name": "ir.raw", "doc": "Send any infrared signal: microseconds on, off, on and so on, separated by commas.", "args": [
+      {"name": "pulses", "type": "string", "max": 2000},
+      {"name": "hz", "type": "int", "min": 30000, "max": 60000, "default": 38000}]},
+    {"name": "ir.listen", "doc": "Turn ir.received and ir.signal events on or off.", "args": [
+      {"name": "on", "type": "bool"}]},
+
+    {"name": "nfc.listen", "doc": "Turn nfc.card events on or off. Refused if the reader does not start.", "args": [
+      {"name": "on", "type": "bool"}]},
+
+    {"name": "bt.pair", "doc": "Be a Bluetooth remote that one new device may pair with, for this many seconds.", "args": [
+      {"name": "name", "type": "string", "max": 18, "default": "Claude remote"},
+      {"name": "seconds", "type": "int", "min": 5, "max": 300, "default": 60}]},
+    {"name": "bt.on", "doc": "Be reachable for devices already paired, or turn the remote off.", "args": [
+      {"name": "on", "type": "bool"}]},
+    {"name": "bt.press", "doc": "Press one button on the connected device: key is a USB keyboard code, media a USB consumer code.", "args": [
+      {"name": "kind", "type": "enum", "options": ["media", "key"]},
+      {"name": "code", "type": "int", "min": 1, "max": 1023},
+      {"name": "ms", "type": "int", "min": 20, "max": 1000, "default": 60}]},
+    {"name": "bt.status", "doc": "On, pairing, connected, ready for presses, and how many devices are paired (0 until it has been on once since the start).", "args": []},
+    {"name": "bt.forget", "doc": "Forget every paired device.", "args": []}
+  ],
+  "events": [
+    {"name": "data.chunk", "doc": "Part of a photo or snapshot: id, seq, last, b64."},
+    {"name": "mic.audio", "doc": "Microphone: seq, b64 of 16-bit mono PCM at 24000 Hz."},
+    {"name": "touch.head", "doc": "Top of the head: press, release, forward or backward. Touches under 0.3 s are ignored as noise."},
+    {"name": "touch.screen", "doc": "Face tapped at x, y."},
+    {"name": "touch.picture", "doc": "Picture tapped at x, y."},
+    {"name": "motion.shake", "doc": "The robot was shaken."},
+    {"name": "ir.received", "doc": "An infrared NEC code: address, command."},
+    {"name": "ir.signal", "doc": "Any infrared signal as heard: pulses, as ir.raw takes them."},
+    {"name": "nfc.card", "doc": "A card or tag was held to the robot: uid, type. Sent once until it is taken away."},
+    {"name": "bt.state", "doc": "A Bluetooth device came or went: connected, ready."},
+    {"name": "sound.done", "doc": "Everything queued has been played."}
+  ]
+}

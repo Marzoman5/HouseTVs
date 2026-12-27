@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+build-*/
+# Secrets and robot backups never enter this repo
+*.token
+.env
+*backup*.bin
+nvs*.bin
+sdkconfig.defaults.local

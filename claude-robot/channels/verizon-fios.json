@@ -1,0 +1,1022 @@
+{
+ "about": "Verizon Fios, United States, national channels (HD numbers), from Verizon's list of August 2025. Local channels differ by town.",
+ "channels": {
+  "97": {
+   "name": "NESN National†"
+  },
+  "101": {
+   "name": "HLN Headline News Network",
+   "id": "HLN.HD.us2"
+  },
+  "105": {
+   "name": "CNN International",
+   "id": "CNN.International.us2"
+  },
+  "106": {
+   "name": "CNBC World",
+   "id": "CNBC.World.us2"
+  },
+  "126": {
+   "name": "Military History Channel",
+   "id": "Military.History.Channel.us2"
+  },
+  "142": {
+   "name": "Lifetime Real Women",
+   "id": "Lifetime.Real.Women.us2"
+  },
+  "158": {
+   "name": "WOW"
+  },
+  "212": {
+   "name": "mtvU",
+   "id": "mtv-U.us2"
+  },
+  "213": {
+   "name": "BET Jams",
+   "id": "BET.Jams.us2"
+  },
+  "214": {
+   "name": "NickMusic",
+   "id": "Nick.Music.us2"
+  },
+  "218": {
+   "name": "MTV Classic",
+   "id": "MTV.Classic.us2"
+  },
+  "219": {
+   "name": "BET Soul",
+   "id": "BET.Soul.us2"
+  },
+  "222": {
+   "name": "CMT Music"
+  },
+  "225": {
+   "name": "BET Gospel",
+   "id": "BET.GOSPEL.us2"
+  },
+  "246": {
+   "name": "The Cowboy Channel",
+   "id": "The.Cowboy.Channel.us2"
+  },
+  "253": {
+   "name": "Nick 2"
+  },
+  "260": {
+   "name": "Disney Junior",
+   "id": "Disney.Junior.HD.us2"
+  },
+  "273": {
+   "name": "Tr3s: MTV"
+  },
+  "274": {
+   "name": "Galavisión"
+  },
+  "279": {
+   "name": "HITn",
+   "id": "HITN.us2"
+  },
+  "285": {
+   "name": "EWTN",
+   "id": "EWTN.-.Eternal.Word.Television.Network.HD.us2"
+  },
+  "291": {
+   "name": "Three Angels Broadcasting",
+   "id": "3ABN.us2"
+  },
+  "292": {
+   "name": "The Word",
+   "id": "The.Word.Network.us2"
+  },
+  "295": {
+   "name": "TBN",
+   "id": "Trinity.Broadcasting.Network.HD.us2"
+  },
+  "316": {
+   "name": "FanDuel Racing"
+  },
+  "341": {
+   "name": "Starz West"
+  },
+  "343": {
+   "name": "Starz Edge West"
+  },
+  "351": {
+   "name": "Starz Encore West"
+  },
+  "353": {
+   "name": "Starz Encore Classic West"
+  },
+  "355": {
+   "name": "Starz Encore Westerns West"
+  },
+  "357": {
+   "name": "Starz Encore Suspense West"
+  },
+  "359": {
+   "name": "Starz Encore Black West"
+  },
+  "361": {
+   "name": "Starz Encore Action West"
+  },
+  "375": {
+   "name": "Showtime Women",
+   "id": "Showtime.Women.HD.us2"
+  },
+  "376": {
+   "name": "Showtime Women West"
+  },
+  "377": {
+   "name": "Showtime Next",
+   "id": "Showtime.Next.HD.us2"
+  },
+  "378": {
+   "name": "Showtime Next West"
+  },
+  "379": {
+   "name": "Showtime Family Zone",
+   "id": "Showtime.Familyzone.HD.us2"
+  },
+  "380": {
+   "name": "Showtime Family Zone West"
+  },
+  "386": {
+   "name": "The Movie Channel West"
+  },
+  "388": {
+   "name": "The Movie Channel Xtra West"
+  },
+  "390": {
+   "name": "Flix",
+   "id": "Flix.us2"
+  },
+  "391": {
+   "name": "Flix West"
+  },
+  "529": {
+   "name": "Estrella National TV"
+  },
+  "550": {
+   "name": "USA Network",
+   "id": "USA.Network.HD.us2"
+  },
+  "551": {
+   "name": "TNT",
+   "id": "TNT.HD.us2"
+  },
+  "552": {
+   "name": "TBS",
+   "id": "TBS.HD.us2"
+  },
+  "553": {
+   "name": "FX",
+   "id": "FX.HD.us2"
+  },
+  "554": {
+   "name": "Paramount Network",
+   "id": "Paramount.Network.HD.us2"
+  },
+  "558": {
+   "name": "ES.TV"
+  },
+  "568": {
+   "name": "NewsNation",
+   "id": "NewsNation.us2"
+  },
+  "570": {
+   "name": "ESPN",
+   "id": "ESPN.HD.us2"
+  },
+  "571": {
+   "name": "ACC Network",
+   "id": "ACC.Network.us2"
+  },
+  "572": {
+   "name": "ESPNews",
+   "id": "ESPNEWS.HD.us2"
+  },
+  "573": {
+   "name": "ESPN U",
+   "id": "ESPNU.HD.us2"
+  },
+  "574": {
+   "name": "ESPN2",
+   "id": "ESPN2.HD.us2"
+  },
+  "575": {
+   "name": "SEC Network‡",
+   "id": "SEC.Network.HD.us2"
+  },
+  "583": {
+   "name": "Fox Sports 1",
+   "id": "FS1.HD.us2"
+  },
+  "584": {
+   "name": "Fox Sports 2",
+   "id": "FS2.HD.us2"
+  },
+  "585": {
+   "name": "Big Ten Network",
+   "id": "Big.Ten.Network.HD.us2"
+  },
+  "586": {
+   "name": "MLB Network",
+   "id": "MLB.Network.HD.us2"
+  },
+  "587": {
+   "name": "NHL Network",
+   "id": "NHL.Network.HD.us2"
+  },
+  "588": {
+   "name": "NFL Network",
+   "id": "NFL.Network.HD.us2"
+  },
+  "589": {
+   "name": "NBA TV",
+   "id": "NBA.TV.HD.us2"
+  },
+  "592": {
+   "name": "Tennis Channel",
+   "id": "Tennis.Channel.HD.us2"
+  },
+  "593": {
+   "name": "Golf Channel",
+   "id": "Golf.Channel.HD.us2"
+  },
+  "594": {
+   "name": "CBS Sports Network",
+   "id": "CBS.Sports.Network.HD.us2"
+  },
+  "597": {
+   "name": "Eleven Sports"
+  },
+  "599": {
+   "name": "Cars TV",
+   "id": "Cars.TV.HD.us2"
+  },
+  "600": {
+   "name": "CNN",
+   "id": "CNN.HD.us2"
+  },
+  "602": {
+   "name": "CNBC",
+   "id": "CNBC.HD.us2"
+  },
+  "603": {
+   "name": "MSNBC",
+   "id": "MS.NOW.HD.us2"
+  },
+  "605": {
+   "name": "Bloomberg",
+   "id": "Bloomberg.HD.us2"
+  },
+  "606": {
+   "name": "C-SPAN",
+   "id": "CSPAN.us2"
+  },
+  "607": {
+   "name": "C-SPAN 2",
+   "id": "CSPAN2.us2"
+  },
+  "608": {
+   "name": "C-SPAN 3",
+   "id": "CSPAN3.us2"
+  },
+  "609": {
+   "name": "BBC News",
+   "id": "BBC.News.(North.America).HD.us2"
+  },
+  "610": {
+   "name": "i24NEWS"
+  },
+  "611": {
+   "name": "The Weather Channel",
+   "id": "The.Weather.Channel.HD.us2"
+  },
+  "613": {
+   "name": "Fox Weather"
+  },
+  "614": {
+   "name": "Cheddar News",
+   "id": "Cheddar.us2"
+  },
+  "616": {
+   "name": "Newsmax",
+   "id": "Newsmax.TV.HD.us2"
+  },
+  "617": {
+   "name": "Fox Business Network",
+   "id": "Fox.Business.HD.us2"
+  },
+  "618": {
+   "name": "Fox News",
+   "id": "Fox.News.Channel.HD.us2"
+  },
+  "619": {
+   "name": "AccuWeather",
+   "id": "AccuWeather.HD.us2"
+  },
+  "620": {
+   "name": "Discovery Channel",
+   "id": "Discovery.Channel.HD.us2"
+  },
+  "621": {
+   "name": "National Geographic",
+   "id": "National.Geographic.HD.us2"
+  },
+  "622": {
+   "name": "Science",
+   "id": "Science.Channel.HD.us2"
+  },
+  "623": {
+   "name": "Investigation Discovery",
+   "id": "Investigation.Discovery.HD.us2"
+  },
+  "624": {
+   "name": "Discovery Life",
+   "id": "Discovery.Life.Channel.us2"
+  },
+  "625": {
+   "name": "American Heroes Channel",
+   "id": "American.Heroes.Channel.HD.us2"
+  },
+  "628": {
+   "name": "History Channel",
+   "id": "History.HD.us2"
+  },
+  "629": {
+   "name": "FYI",
+   "id": "FYI.Channel.HD.us2"
+  },
+  "630": {
+   "name": "Animal Planet",
+   "id": "Animal.Planet.HD.us2"
+  },
+  "631": {
+   "name": "MotorTrend",
+   "id": "MOTORTREND.HD.us2"
+  },
+  "632": {
+   "name": "Nat Geo Wild",
+   "id": "National.Geographic.Wild.HD.us2"
+  },
+  "633": {
+   "name": "Pets.TV",
+   "id": "Pets.TV.HD.us2"
+  },
+  "634": {
+   "name": "Smithsonian Channel",
+   "id": "Smithsonian.HD.Network.us2"
+  },
+  "635": {
+   "name": "Great American"
+  },
+  "639": {
+   "name": "TLC",
+   "id": "TLC.HD.(US).us2"
+  },
+  "640": {
+   "name": "Lifetime",
+   "id": "Lifetime.HD.us2"
+  },
+  "641": {
+   "name": "LMN",
+   "id": "LMN.HD.us2"
+  },
+  "644": {
+   "name": "Oxygen",
+   "id": "Oxygen.True.Crime.HD.us2"
+  },
+  "645": {
+   "name": "OWN: Oprah Winfrey",
+   "id": "Oprah.Winfrey.Network.HD.us2"
+  },
+  "649": {
+   "name": "WE tv",
+   "id": "WE.tv.HD.us2"
+  },
+  "650": {
+   "name": "QVC",
+   "id": "QVC.HD.us2"
+  },
+  "651": {
+   "name": "HSN",
+   "id": "HSN.Home.Shopping.Network.HD.us2"
+  },
+  "652": {
+   "name": "Jewelry Television",
+   "id": "Jewelry.Television.us2"
+  },
+  "653": {
+   "name": "QVC 2",
+   "id": "QVC2.us2"
+  },
+  "654": {
+   "name": "HSN2",
+   "id": "HSN2.us2"
+  },
+  "656": {
+   "name": "QVC 3",
+   "id": "QVC3.us2"
+  },
+  "663": {
+   "name": "Cooking Channel",
+   "id": "Cooking.Channel.HD.us2"
+  },
+  "664": {
+   "name": "Food Network",
+   "id": "Food.Network.HD.us2"
+  },
+  "665": {
+   "name": "HGTV",
+   "id": "Home.and.Garden.Television.HD.us2"
+  },
+  "667": {
+   "name": "Magnolia Network",
+   "id": "Magnolia.Network.HD.us2"
+  },
+  "668": {
+   "name": "Destination America",
+   "id": "Destination.America.HD.us2"
+  },
+  "670": {
+   "name": "Travel Channel",
+   "id": "The.Travel.Channel.HD.us2"
+  },
+  "674": {
+   "name": "MyDestination TV"
+  },
+  "676": {
+   "name": "Recipe TV",
+   "id": "Recipe.TV.HD.us2"
+  },
+  "677": {
+   "name": "JusticeCentral.TV",
+   "id": "Justice.Central.HD.us2"
+  },
+  "678": {
+   "name": "Law & Crime Network",
+   "id": "Law.and.Crime.us2"
+  },
+  "679": {
+   "name": "Crime & Investigation",
+   "id": "Crime.and.Investigation.Network.HD.us2"
+  },
+  "680": {
+   "name": "Syfy",
+   "id": "Syfy.HD.us2"
+  },
+  "681": {
+   "name": "A&E",
+   "id": "A.and.E.HD.East.us2"
+  },
+  "683": {
+   "name": "truTV",
+   "id": "truTV.HD.us2"
+  },
+  "684": {
+   "name": "Game Show Network",
+   "id": "Game.Show.Network.HD.us2"
+  },
+  "685": {
+   "name": "Bravo",
+   "id": "Bravo.HD.us2"
+  },
+  "687": {
+   "name": "Logo TV",
+   "id": "Logo.us2"
+  },
+  "688": {
+   "name": "Ovation",
+   "id": "Ovation.HD.us2"
+  },
+  "689": {
+   "name": "BBC America",
+   "id": "BBC.America.HD.us2"
+  },
+  "690": {
+   "name": "Comedy Central",
+   "id": "Comedy.Central.HD.us2"
+  },
+  "691": {
+   "name": "FXX",
+   "id": "FXX.HD.us2"
+  },
+  "692": {
+   "name": "REELZ",
+   "id": "ReelzChannel.HD.us2"
+  },
+  "694": {
+   "name": "POP",
+   "id": "POP.HD.us2"
+  },
+  "695": {
+   "name": "Comedy.TV",
+   "id": "Comedy.TV.HD.us2"
+  },
+  "696": {
+   "name": "E! Entertainment Television",
+   "id": "E!.Entertainment.Television.HD.us2"
+  },
+  "697": {
+   "name": "VICE",
+   "id": "Vice.HD.us2"
+  },
+  "699": {
+   "name": "Freeform",
+   "id": "Freeform.HD.us2"
+  },
+  "710": {
+   "name": "MTV",
+   "id": "MTV.-.Music.Television.HD.us2"
+  },
+  "711": {
+   "name": "MTV2",
+   "id": "MTV2:.Music.Television.HD.us2"
+  },
+  "715": {
+   "name": "MTV Live",
+   "id": "MTVLIVE.us2"
+  },
+  "717": {
+   "name": "VH1",
+   "id": "VH1.HD.us2"
+  },
+  "720": {
+   "name": "BET Her",
+   "id": "BET.Her.us2"
+  },
+  "721": {
+   "name": "CMT",
+   "id": "CMT.HD.us2"
+  },
+  "726": {
+   "name": "REVOLT",
+   "id": "Revolt.HD.us2"
+  },
+  "730": {
+   "name": "Turner Classic Movies",
+   "id": "Turner.Classic.Movies.HD.us2"
+  },
+  "731": {
+   "name": "AMC",
+   "id": "AMC.HD.us2"
+  },
+  "732": {
+   "name": "FX Movie Channel",
+   "id": "FX.Movie.Channel.HD.us2"
+  },
+  "733": {
+   "name": "Cleo TV",
+   "id": "Cleo.TV.HD.us2"
+  },
+  "734": {
+   "name": "IFC",
+   "id": "IFC.HD.us2"
+  },
+  "735": {
+   "name": "Sundance TV",
+   "id": "SundanceTV.HD.us2"
+  },
+  "737": {
+   "name": "Hallmark Family",
+   "id": "Hallmark.Family.us2"
+  },
+  "738": {
+   "name": "UP",
+   "id": "UPtv.us2"
+  },
+  "739": {
+   "name": "Hallmark Mystery",
+   "id": "Hallmark.Mystery.HD.us2"
+  },
+  "740": {
+   "name": "Hallmark Channel",
+   "id": "Hallmark.Channel.HD.us2"
+  },
+  "741": {
+   "name": "TV Land",
+   "id": "TV.Land.HD.us2"
+  },
+  "742": {
+   "name": "FETV",
+   "id": "Family.Entertainment.Television.us2"
+  },
+  "743": {
+   "name": "Great American Family",
+   "id": "Great.American.Family.HD.us2"
+  },
+  "752": {
+   "name": "Nickelodeon",
+   "id": "Nickelodeon.HD.us2"
+  },
+  "754": {
+   "name": "Nicktoons",
+   "id": "Nicktoons.us2"
+  },
+  "755": {
+   "name": "TeenNick",
+   "id": "Teen.Nick.us2"
+  },
+  "756": {
+   "name": "Nick Jr.",
+   "id": "Nick.Jr.HD.us2"
+  },
+  "757": {
+   "name": "Cartoon Network",
+   "id": "Cartoon.Network.HD.us2"
+  },
+  "765": {
+   "name": "BabyFirst",
+   "id": "BabyFirst.TV.us2"
+  },
+  "770": {
+   "name": "BET",
+   "id": "BET.HD.us2"
+  },
+  "771": {
+   "name": "TV One",
+   "id": "TV.ONE.HD.us2"
+  },
+  "772": {
+   "name": "ASPiRE",
+   "id": "ASPiRE.HD.us2"
+  },
+  "774": {
+   "name": "HBCU GO"
+  },
+  "775": {
+   "name": "Universo",
+   "id": "UNIVERSO.HD.us2"
+  },
+  "776": {
+   "name": "StellarTV"
+  },
+  "777": {
+   "name": "TheGrio",
+   "id": "The.Grio.HD.us2"
+  },
+  "780": {
+   "name": "Disney Channel",
+   "id": "Disney.Channel.HD.us2"
+  },
+  "781": {
+   "name": "Disney XD",
+   "id": "Disney.XD.HD.us2"
+  },
+  "786": {
+   "name": "INSP",
+   "id": "INSP.HD.us2"
+  },
+  "787": {
+   "name": "Impact Network",
+   "id": "Impact.Network.us2"
+  },
+  "789": {
+   "name": "Discovery Family Channel",
+   "id": "Discovery.Family.Channel.HD.us2"
+  },
+  "792": {
+   "name": "Living Faith Network HD",
+   "id": "Living.Faith.Network.HD.us2"
+  },
+  "793": {
+   "name": "Daystar",
+   "id": "Daystar.Television.Network.HD.[CHARTER].us2"
+  },
+  "795": {
+   "name": "PTL TV"
+  },
+  "797": {
+   "name": "The SonLife Broadcasting",
+   "id": "SonLife.Broadcasting.Network.HD.us2"
+  },
+  "798": {
+   "name": "Jewish Broadcasting",
+   "id": "JBS.us2"
+  },
+  "805": {
+   "name": "beIN Sports"
+  },
+  "806": {
+   "name": "Willow Cricket",
+   "id": "Willow.Cricket.HD.us2"
+  },
+  "810": {
+   "name": "MAV TV"
+  },
+  "815": {
+   "name": "FanDuel TV"
+  },
+  "818": {
+   "name": "Pursuit",
+   "id": "Pursuit.Channel.us2"
+  },
+  "830": {
+   "name": "Big Ten 1"
+  },
+  "831": {
+   "name": "Big Ten Network 2",
+   "id": "Big.Ten.Network.Overflow.HD.us2"
+  },
+  "833": {
+   "name": "Big Ten Network 3"
+  },
+  "834": {
+   "name": "MLB Network Strike Zone",
+   "id": "MLB.Network.Strike.Zone.HD.us2"
+  },
+  "840": {
+   "name": "Starz®",
+   "id": "Starz.HD.us2"
+  },
+  "842": {
+   "name": "Starz Edge",
+   "id": "Starz.Edge.HD.us2"
+  },
+  "844": {
+   "name": "Starz In Black",
+   "id": "Starz.in.Black.HD.us2"
+  },
+  "845": {
+   "name": "Starz Kids & Family",
+   "id": "Starz.Kids.HD.us2"
+  },
+  "846": {
+   "name": "Starz Cinema",
+   "id": "Starz.Cinema.HD.us2"
+  },
+  "847": {
+   "name": "Starz Comedy",
+   "id": "Starz.Comedy.HD.us2"
+  },
+  "848": {
+   "name": "Indieplex",
+   "id": "IndiePlex.HD.us2"
+  },
+  "849": {
+   "name": "Retroplex",
+   "id": "RetroPlex.HD.us2"
+  },
+  "850": {
+   "name": "Starz Encore",
+   "id": "Starz.Encore.HD.us2"
+  },
+  "852": {
+   "name": "Starz Encore Classic",
+   "id": "Starz.Encore.Classic.us2"
+  },
+  "854": {
+   "name": "Starz Encore Westerns",
+   "id": "Starz.Encore.Westerns.SD.us2"
+  },
+  "856": {
+   "name": "Starz Encore Suspense",
+   "id": "Starz.Encore.Suspense.us2"
+  },
+  "858": {
+   "name": "Starz Encore Black",
+   "id": "Starz.Encore.Black.us2"
+  },
+  "861": {
+   "name": "Starz Encore Action",
+   "id": "Starz.Encore.Action.HD.us2"
+  },
+  "862": {
+   "name": "Starz Encore Family",
+   "id": "Starz.Encore.Family.SD.us2"
+  },
+  "863": {
+   "name": "Starz Encore Español"
+  },
+  "865": {
+   "name": "Paramount+ with Showtime",
+   "id": "Paramount+.with.Showtime.HD.us2"
+  },
+  "866": {
+   "name": "Paramount+ with Showtime West",
+   "id": "Paramount+.with.Showtime.HD.(Pacific).us2"
+  },
+  "867": {
+   "name": "Showtime Showcase",
+   "id": "Showtime.Showcase.HD.us2"
+  },
+  "868": {
+   "name": "SHO x BET",
+   "id": "SHO.x.BET.HD.us2"
+  },
+  "869": {
+   "name": "Showtime 2",
+   "id": "Showtime.2.HD.us2"
+  },
+  "870": {
+   "name": "Showtime 2 West"
+  },
+  "873": {
+   "name": "Showtime Extreme",
+   "id": "Showtime.Extreme.HD.us2"
+  },
+  "874": {
+   "name": "Showtime Extreme West"
+  },
+  "885": {
+   "name": "The Movie Channel",
+   "id": "The.Movie.Channel.HD.us2"
+  },
+  "887": {
+   "name": "The Movie Channel Xtra",
+   "id": "The.Movie.Channel.Extra.HD.us2"
+  },
+  "895": {
+   "name": "MGM+",
+   "id": "MGM+.HD.us2"
+  },
+  "896": {
+   "name": "MGM+ Hits",
+   "id": "MGM+.Hits.HD.us2"
+  },
+  "1506": {
+   "name": "Televisión Dominicana"
+  },
+  "1507": {
+   "name": "Supercanal"
+  },
+  "1508": {
+   "name": "WAPA América",
+   "id": "WAPA.America.us2"
+  },
+  "1510": {
+   "name": "SUR Peru",
+   "id": "Sur.Peru.us2"
+  },
+  "1512": {
+   "name": "Ecuavisa Internacional"
+  },
+  "1513": {
+   "name": "Telemicro Internacional"
+  },
+  "1515": {
+   "name": "Antena 3"
+  },
+  "1516": {
+   "name": "Multimedios TV"
+  },
+  "1533": {
+   "name": "ZonaFutbol",
+   "id": "Zona.Futbol.us2"
+  },
+  "1534": {
+   "name": "Fox Deportes",
+   "id": "Fox.Deportes.HD.us2"
+  },
+  "1536": {
+   "name": "TyC Sports"
+  },
+  "1537": {
+   "name": "ESPN Deportes",
+   "id": "ESPN.Deportes.HD.us2"
+  },
+  "1538": {
+   "name": "beIN Sports en Español",
+   "id": "beIN.Sports.En.Español.HD.us2"
+  },
+  "1539": {
+   "name": "TUDN",
+   "id": "TUDN.us2"
+  },
+  "1540": {
+   "name": "CNN en Español",
+   "id": "CNN.En.Español.us2"
+  },
+  "1549": {
+   "name": "Canal SUR"
+  },
+  "1550": {
+   "name": "Milenio Television"
+  },
+  "1551": {
+   "name": "FOROtv"
+  },
+  "1558": {
+   "name": "Discovery En Español",
+   "id": "Discovery.en.Español.us2"
+  },
+  "1560": {
+   "name": "TVE Internacional"
+  },
+  "1561": {
+   "name": "History Channel en Español",
+   "id": "History.Channel.En.Español.us2"
+  },
+  "1564": {
+   "name": "Nat Geo Mundo",
+   "id": "Nat.Geo.Mundo.us2"
+  },
+  "1579": {
+   "name": "Hola TV",
+   "id": "¡HOLA!.TV.us2"
+  },
+  "1583": {
+   "name": "Pasiones"
+  },
+  "1584": {
+   "name": "Univision tlNovelas",
+   "id": "Univision.TL.Novelas.us2"
+  },
+  "1585": {
+   "name": "Ultra Luna"
+  },
+  "1590": {
+   "name": "TeleN"
+  },
+  "1624": {
+   "name": "Hogar de HGTV"
+  },
+  "1662": {
+   "name": "Telehit"
+  },
+  "1663": {
+   "name": "Bandamax Estados Unidos"
+  },
+  "1664": {
+   "name": "Telehit Musica"
+  },
+  "1666": {
+   "name": "TeleRitmo"
+  },
+  "1670": {
+   "name": "Ultra Fiesta"
+  },
+  "1680": {
+   "name": "De Película",
+   "id": "De.Pelicula.us2"
+  },
+  "1681": {
+   "name": "De Película Clásico"
+  },
+  "1683": {
+   "name": "Gran Cine"
+  },
+  "1685": {
+   "name": "Cine Latino"
+  },
+  "1686": {
+   "name": "Cine Mexicano"
+  },
+  "1687": {
+   "name": "Cine Nostalgia",
+   "id": "Cine.Nostalgia.us2"
+  },
+  "1688": {
+   "name": "Cine Estelar",
+   "id": "Cine.Estelar.us2"
+  },
+  "1689": {
+   "name": "Viendo Movies"
+  },
+  "1690": {
+   "name": "Ultra Cine"
+  },
+  "1691": {
+   "name": "Ultra Film"
+  },
+  "1692": {
+   "name": "Ultra Mex"
+  },
+  "1693": {
+   "name": "Ultra Clásico"
+  },
+  "1701": {
+   "name": "Discovery Familia"
+  },
+  "1703": {
+   "name": "Centroamérica TV"
+  },
+  "1704": {
+   "name": "TV Chile",
+   "id": "TV.Chile.us2"
+  },
+  "1705": {
+   "name": "Nuestra Tele"
+  },
+  "1721": {
+   "name": "Semillitas"
+  },
+  "1724": {
+   "name": "Clan"
+  },
+  "1725": {
+   "name": "Boomerang",
+   "id": "Boomerang.us2"
+  },
+  "1739": {
+   "name": "Daystar en Español"
+  },
+  "1741": {
+   "name": "EWTN Español",
+   "id": "EWTN.Español.us2"
+  },
+  "1800": {
+   "name": "Music Choice"
+  }
+ }
+}

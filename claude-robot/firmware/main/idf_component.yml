@@ -1,0 +1,13 @@
+# Exact versions, so a build next year is the same as today's.
+dependencies:
+  idf: '>=6.1.0,<6.2.0'
+  espressif/cjson: ==1.7.19~2
+  espressif/esp_codec_dev: ==1.6.2      # the sound chips' registers
+  espressif/esp_lcd_ili9341: ==2.1.0    # the screen's
+  espressif/esp_lvgl_port: ==2.9.0
+  espressif/esp_new_jpeg: ==0.6.1
+  espressif/esp_video: ==2.5.0          # the camera's data path
+  lvgl/lvgl: ==9.5.0
+  m5stack/M5Unit-NFC:                   # the card reader; the only M5Stack code left
+    git: https://github.com/m5stack/M5Unit-NFC.git
+    version: 733f4b76339767ec60a6283d919eb9c757e77b19

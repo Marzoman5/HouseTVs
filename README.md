@@ -61,6 +61,7 @@ node server.js
 - `GET  /api/volume` · `POST /api/volume {volume}` · `POST /api/vol/up` · `POST /api/vol/down`
 - `POST /api/mute` — toggle (reliable, via UPnP)
 - `POST /api/text` `{ "text": "..." }` — type into a TV field
+- `POST /api/app/launch` `{ "appId": "11101200001" }` — open an installed app (IDs are in `public/index.html`)
 - `POST /api/power-on` — Wake-on-LAN
 
 ## Alexa voice control (local, no cloud)

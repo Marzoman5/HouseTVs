@@ -1,0 +1,28 @@
+{
+ "about": "Verizon Fios TV One boxes over Bluetooth, once paired: no aim needed. For a channel always send exit first, in the same call: exit 6 0 0. Without it digits can get lost. No guide or channel up/down here: type the number, or use the infrared remote motorola-cable.",
+ "spare": "motorola-cable",
+ "buttons": {
+  "1": "key:30",
+  "2": "key:31",
+  "3": "key:32",
+  "4": "key:33",
+  "5": "key:34",
+  "6": "key:35",
+  "7": "key:36",
+  "8": "key:37",
+  "9": "key:38",
+  "0": "key:39",
+  "ok": "key:40",
+  "up": "key:82",
+  "down": "key:81",
+  "left": "key:80",
+  "right": "key:79",
+  "exit": "key:41",
+  "info": "key:58",
+  "widgets": "key:61",
+  "search": "key:65",
+  "recent": "key:67",
+  "last": "key:68",
+  "menu": "key:69"
+ }
+}
