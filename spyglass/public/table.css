@@ -1,0 +1,97 @@
+/* Spyglass TV table: fixed 1920x1080 stage scaled by table.js.
+   Chromium 47 safe: no CSS variables, grid, flex gap or inset. Animate only transform/opacity (weak TV GPU). */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #060a16; cursor: none; }
+body { font-family: 'SG Display', 'Arial Black', Arial, sans-serif; color: #f4ecdc; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+  -webkit-transform-origin: 0 0; transform-origin: 0 0;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(70, 110, 200, 0.22) 0, rgba(70, 110, 200, 0) 760px),
+    radial-gradient(circle at 0% 100%, rgba(255, 107, 69, 0.16) 0, rgba(255, 107, 69, 0) 620px),
+    radial-gradient(circle at 100% 100%, rgba(31, 184, 201, 0.16) 0, rgba(31, 184, 201, 0) 620px),
+    linear-gradient(180deg, #111a36 0%, #0a1024 60%, #060a16 100%); }
+
+/* header */
+#logo { position: absolute; left: 48px; top: 40px; font-size: 42px; letter-spacing: 6px; color: #f4ecdc; }
+#logo .lens { display: inline-block; width: 44px; height: 44px; vertical-align: -8px; margin-right: 14px; color: #ffd36b; }
+#roundTag { position: absolute; right: 52px; top: 52px; font-size: 24px; letter-spacing: 4px; color: rgba(244, 236, 220, 0.5); }
+#clueBar { position: absolute; left: 400px; width: 1120px; top: 22px; height: 140px; text-align: center; }
+#clueBar .who { font-size: 24px; letter-spacing: 5px; }
+#clueBar .word { display: inline-block; margin-top: 8px; padding: 6px 40px 10px; border-radius: 18px; font-size: 66px; letter-spacing: 4px;
+  background: #f4ecdc; color: #141a33; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); vertical-align: middle; }
+#clueBar .num { display: inline-block; margin-left: 16px; min-width: 86px; padding: 6px 0 10px; border-radius: 18px; font-size: 66px; color: #fff; vertical-align: middle; }
+#clueBar .left { display: inline-block; margin-left: 16px; font-size: 24px; letter-spacing: 3px; color: rgba(244, 236, 220, 0.6); vertical-align: middle; }
+#clueBar .wait { font-size: 46px; margin-top: 34px; color: rgba(244, 236, 220, 0.9); }
+
+/* team panels */
+.panel { position: absolute; top: 182px; width: 330px; height: 840px; border-radius: 34px; box-sizing: border-box; padding: 28px 24px;
+  background: rgba(10, 16, 36, 0.8); border: 3px solid rgba(244, 236, 220, 0.08); opacity: 0.55;
+  -webkit-transition: opacity 0.4s; transition: opacity 0.4s; overflow: hidden; }
+#panelA { left: 36px; } #panelB { right: 36px; }
+.panel.on { opacity: 1; }
+.panel .emb { width: 70px; height: 70px; margin: 0 auto; }
+.panel .tname { text-align: center; font-size: 50px; letter-spacing: 6px; margin-top: 4px; }
+.panel .left { text-align: center; margin: 8px 0 14px; }
+.panel .left .n { font-size: 110px; line-height: 104px; color: #f4ecdc; }
+.panel .left .l { font-size: 20px; letter-spacing: 4px; color: rgba(244, 236, 220, 0.55); }
+.panel .turnTag { visibility: hidden; margin: 0 auto 14px; width: 210px; padding: 8px 0; border-radius: 22px; text-align: center; font-size: 24px; letter-spacing: 3px; color: #141a33; }
+.panel.turn .turnTag { visibility: visible; }
+.panel .cap { font-size: 17px; letter-spacing: 4px; color: rgba(244, 236, 220, 0.45); margin: 12px 4px 8px; }
+.panel .p { height: 48px; line-height: 50px; padding: 0 14px; margin-bottom: 8px; border-radius: 14px;
+  background: rgba(244, 236, 220, 0.06); font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel .p.clue { background: rgba(244, 236, 220, 0.15); }
+.panel .p .tg { float: right; font-size: 16px; letter-spacing: 2px; padding: 0 10px; margin-top: 12px; height: 25px; line-height: 26px; border-radius: 13px; color: #141a33; }
+.panel .p.away { opacity: 0.4; }
+.panel .clues div { font-size: 26px; padding: 3px 6px; color: rgba(244, 236, 220, 0.85); white-space: nowrap; overflow: hidden; }
+.panel .clues span { float: right; color: rgba(244, 236, 220, 0.55); }
+.panel .shadowNote { text-align: center; font-size: 26px; line-height: 36px; color: rgba(244, 236, 220, 0.7); margin-top: 20px; }
+
+/* board */
+#board { position: absolute; left: 400px; top: 182px; width: 1120px; height: 840px; }
+.cell { position: absolute; width: 208px; height: 152px; }
+.card { position: absolute; left: 0; top: 0; width: 208px; height: 152px; border-radius: 18px; box-sizing: border-box; overflow: hidden;
+  background: linear-gradient(180deg, #fbf5e8 0%, #ebdfc5 100%); color: #1b2142;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), inset 0 -6px 0 rgba(90, 70, 40, 0.14); }
+.card .stripe { position: absolute; left: 18px; right: 18px; top: 20px; height: 4px; border-radius: 2px; background: rgba(27, 33, 66, 0.12); }
+.card .w { position: absolute; left: 6px; right: 6px; top: 52px; text-align: center; font-size: 34px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.card .w.m { font-size: 29px; top: 55px; } .card .w.s { font-size: 24px; top: 58px; }
+.card .ic { position: absolute; left: 74px; top: 22px; width: 60px; height: 60px; display: none; }
+.cell.up .card .stripe, .cell.shown .card .stripe { display: none; }
+.cell.up .card .ic, .cell.shown .card .ic { display: block; }
+.cell.up .card .w, .cell.shown .card .w { top: auto; bottom: 16px; font-size: 24px; }
+.cell.k-a .card { background: linear-gradient(160deg, #ff8a63 0%, #ff6b45 50%, #d8461f 100%); color: #fff; }
+.cell.k-b .card { background: linear-gradient(160deg, #4ed2df 0%, #1fb8c9 50%, #0f8899 100%); color: #fff; }
+.cell.k-n .card { background: linear-gradient(160deg, #d6cbb0 0%, #b3a685 100%); color: rgba(40, 36, 30, 0.7); }
+.cell.k-x .card { background: linear-gradient(160deg, #2c2c38 0%, #121219 100%); color: #ff4d5e; box-shadow: 0 0 0 5px #ff4d5e, 0 10px 22px rgba(0, 0, 0, 0.6); }
+.cell.k-x .card .w { color: #f4ecdc; }
+.cell.shown .card { opacity: 0.5; }
+.cell.flip { -webkit-animation: flip 0.55s ease-out; animation: flip 0.55s ease-out; }
+@-webkit-keyframes flip { 0% { -webkit-transform: scaleX(0.05) scale(1.08); } 55% { -webkit-transform: scaleX(1) scale(1.1); } 100% { -webkit-transform: scale(1); } }
+@keyframes flip { 0% { transform: scaleX(0.05) scale(1.08); } 55% { transform: scaleX(1) scale(1.1); } 100% { transform: scale(1); } }
+
+/* lobby */
+#lobby { position: absolute; left: 400px; top: 220px; width: 1120px; text-align: center; display: none; }
+#qrBox { width: 380px; height: 380px; margin: 0 auto; padding: 24px; box-sizing: border-box; border-radius: 34px; background: #fff;
+  box-shadow: 0 0 0 8px rgba(255, 211, 107, 0.85), 0 30px 80px rgba(0, 0, 0, 0.6); }
+#qr { width: 332px; height: 332px; display: block; }
+#scan { margin-top: 34px; font-size: 76px; color: #ffd36b; letter-spacing: 2px; }
+#url { font-family: Arial, sans-serif; font-size: 30px; margin-top: 2px; color: rgba(244, 236, 220, 0.7); }
+#lobbyHint { margin-top: 26px; font-size: 34px; color: rgba(244, 236, 220, 0.9); }
+
+/* flash for turn changes and big reveals */
+#flash { position: absolute; left: 0; top: 410px; width: 1920px; text-align: center; opacity: 0; pointer-events: none; z-index: 20; }
+#flash.show { -webkit-animation: flash 1.8s ease-out forwards; animation: flash 1.8s ease-out forwards; }
+#flashBig { display: inline-block; padding: 16px 70px 24px; border-radius: 40px; font-size: 116px; letter-spacing: 6px; color: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); }
+#flashSmall { margin-top: 18px; font-size: 40px; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.9); }
+@-webkit-keyframes flash { 0% { opacity: 0; -webkit-transform: scale(0.7); } 14% { opacity: 1; -webkit-transform: scale(1.04); } 24% { -webkit-transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes flash { 0% { opacity: 0; transform: scale(0.7); } 14% { opacity: 1; transform: scale(1.04); } 24% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* winner */
+#winner { position: absolute; left: 520px; top: 330px; width: 880px; padding: 36px 0 40px; text-align: center; display: none; z-index: 30;
+  border-radius: 46px; background: rgba(8, 12, 28, 0.95); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8); border: 5px solid #ffd36b; }
+#winEmblem { width: 110px; height: 110px; margin: 0 auto; }
+#winTitle { font-size: 112px; letter-spacing: 6px; margin-top: 2px; }
+#winSub { font-size: 38px; margin-top: 4px; color: rgba(244, 236, 220, 0.85); }
+#winHint { font-size: 26px; margin-top: 20px; color: rgba(244, 236, 220, 0.55); font-family: Arial, sans-serif; }
+
+#offline { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; text-align: center; font-size: 30px; background: rgba(200, 20, 60, 0.85); display: none; z-index: 40; }

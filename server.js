@@ -9,6 +9,7 @@ const upnp = require('./upnp');
 const { startAlexaBridge, lanIpForSubnet } = require('./alexa');
 const { startHueBridge } = require('./hue');
 const { attachGame } = require('./game');
+const { attachSpyglass } = require('./spyglass');
 
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const TOKEN_FILE = path.join(__dirname, 'token.json');
@@ -238,6 +239,7 @@ const server = http.createServer(async (req, res) => {
   const p = url.pathname;
 
   if (gameHub && gameHub.handleHttp(req, res, p)) return;
+  if (spyHub && spyHub.handleHttp(req, res, p)) return;
 
   if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
     const html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'));
@@ -358,6 +360,14 @@ try {
   gameHub = attachGame(server, { hostIp: lanIpForSubnet(CONFIG.tvIp), port: CONFIG.serverPort });
 } catch (e) {
   console.log('Famo! game failed to start: ' + e.message);
+}
+
+// Spyglass word game for the TV (spyglass/): phones join at /spy, TV shows /spyglass/table.
+let spyHub = null;
+try {
+  spyHub = attachSpyglass(server, { hostIp: lanIpForSubnet(CONFIG.tvIp), port: CONFIG.serverPort });
+} catch (e) {
+  console.log('Spyglass game failed to start: ' + e.message);
 }
 
 server.listen(CONFIG.serverPort, '0.0.0.0', () => {

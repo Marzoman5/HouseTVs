@@ -1,0 +1,3 @@
+/* Shared by TV and phones. Lilita One (SIL OFL 1.1) is served by the Famo! game at /game/fonts. */
+@font-face { font-family: 'SG Display'; src: url('/game/fonts/lilita-one.woff2') format('woff2'); font-weight: normal; font-style: normal; }
+svg { display: block; width: 100%; height: 100%; }

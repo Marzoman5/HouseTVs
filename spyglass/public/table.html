@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, user-scalable=no">
+  <title>Spyglass - Table</title>
+  <!-- External CSS only: the TV ignores inline <style> blocks in the loader. -->
+  <link rel="stylesheet" href="/spyglass/common.css">
+  <link rel="stylesheet" href="/spyglass/table.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="logo"><span class="lens"></span>SPYGLASS</div>
+    <div id="clueBar"></div>
+    <div id="roundTag"></div>
+
+    <div class="panel" id="panelA"></div>
+    <div class="panel" id="panelB"></div>
+
+    <div id="board"></div>
+
+    <div id="lobby">
+      <div id="qrBox"><img id="qr" alt=""></div>
+      <div id="scan">Scan to join</div>
+      <div id="url"></div>
+      <div id="lobbyHint"></div>
+    </div>
+
+    <div id="flash"><div id="flashBig"></div><div id="flashSmall"></div></div>
+    <div id="winner"><div id="winEmblem"></div><div id="winTitle"></div><div id="winSub"></div><div id="winHint"></div></div>
+    <div id="offline">Reconnecting to the game server&hellip;</div>
+  </div>
+  <script src="/game/sfx.js"></script>
+  <script src="/spyglass/common.js"></script>
+  <script src="/spyglass/table.js"></script>
+</body>
+</html>
