@@ -236,3 +236,56 @@ body { font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif; color: #fff; }
 #ovBig { text-shadow: 0 10px 0 rgba(0, 0, 0, 0.35); }
 #overlay.famo #ovBig { text-shadow: 0 12px 0 rgba(0, 0, 0, 0.35); }
 #ovSmall { text-shadow: none; }
+
+/* ==== v4 "card table at night": one idea, less decoration ==== */
+body { font-family: 'Segoe UI', 'Samsung One', 'Tizen Sans', Roboto, Arial, sans-serif; }
+#stage { background: radial-gradient(ellipse at 50% 50%, #221a33 0%, #120e1d 55%, #07060b 100%); }
+#bg, #sparks, #vignette { display: none; }
+/* the table: brass trim, walnut rim, felt */
+#glow { left: 250px; top: 245px; width: 1420px; height: 690px; border-radius: 50%; opacity: 1 !important; border: 0;
+  background: linear-gradient(180deg, #6b4428 0%, #4a2c18 50%, #2e1a0d 100%);
+  box-shadow: 0 0 0 5px #b8894a, 0 0 0 9px #3a2312, 0 50px 120px rgba(0, 0, 0, 0.85); }
+#felt { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #2f8a64 0%, #1d6448 45%, #0f3b2b 100%);
+  box-shadow: inset 0 14px 40px rgba(0, 0, 0, 0.65), inset 0 0 0 3px rgba(0, 0, 0, 0.35); }
+#lamp { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border-radius: 50%; }
+#ringInner { border: 7px solid rgba(255, 255, 255, 0.25); -webkit-animation-duration: 40s; animation-duration: 40s; }
+#ringInner .arrow { border-bottom-color: rgba(255, 244, 220, 0.55); }
+#pileCount { color: rgba(255, 244, 220, 0.75); opacity: 1; }
+#colorTag { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+#pile .card, #discard .card { box-shadow: 0 14px 22px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4); }
+
+/* header */
+#logo { font-size: 54px; left: 46px; top: 30px; -webkit-transform: none; transform: none; letter-spacing: 1px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); }
+#roundTag { color: rgba(255, 244, 220, 0.6); opacity: 1; font-size: 28px; letter-spacing: 3px; text-transform: uppercase; }
+#banner { font-size: 52px; color: #fff4dc; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8); }
+#banner .who { padding: 0; border-radius: 0; background: none !important; }
+
+/* seats: avatar + nameplate */
+.seat .avatar { width: 110px; height: 110px; line-height: 110px; font-size: 52px; border: 5px solid #fff4dc;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6); color: rgba(20, 12, 30, 0.85); }
+.seat .spinring { display: none; }
+.seat .order { width: 36px; height: 36px; line-height: 36px; font-size: 19px; left: -8px; top: -6px; background: #fff4dc; color: #1a1236; border: 0; }
+.seat .name { display: inline-block; max-width: 230px; margin-top: 12px; padding: 6px 20px; font-size: 30px; border-radius: 12px;
+  background: rgba(8, 6, 16, 0.78); border: 2px solid rgba(255, 244, 220, 0.16); text-shadow: none; color: #fff4dc; }
+.seat .tag { margin-top: 4px; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255, 244, 220, 0.6); }
+.seat.active { -webkit-transform: scale(1.12); transform: scale(1.12); }
+.seat.active .name { background: #ffd84d; color: #1a1236; border-color: #ffd84d; }
+.seat.active .avatar, .seat.winner .avatar { box-shadow: 0 0 0 5px rgba(255, 216, 77, 0.6), 0 10px 30px rgba(0, 0, 0, 0.6); }
+.seat .avatar:after { border-color: rgba(255, 216, 77, 0.95); }
+.seat .count { background: #fff4dc; min-width: 54px; height: 54px; line-height: 54px; font-size: 32px; border-radius: 27px; right: -20px; }
+.seat .count.one { background: #ff3d6e; color: #fff; }
+.seat.away { opacity: 0.4; }
+
+/* announcements: solid fill, dark outline, hard shadow */
+#ovBig { -webkit-text-stroke: 9px #120c1e; text-shadow: 0 14px 0 #120c1e; letter-spacing: 6px; }
+#overlay.famo #ovBig { -webkit-text-stroke: 10px #120c1e; text-shadow: 0 16px 0 #120c1e; }
+#ovSmall { background: #120c1e; color: #fff4dc; border: 3px solid rgba(255, 244, 220, 0.2); }
+
+/* lobby */
+#qrBox { border-radius: 28px; box-shadow: 0 0 0 6px #b8894a, 0 30px 70px rgba(0, 0, 0, 0.7); }
+#scan { color: #ffd84d; text-shadow: 0 4px 0 #120c1e; }
+#url { color: rgba(255, 244, 220, 0.8); opacity: 1; }
+#winner { background: rgba(10, 8, 18, 0.94); border: 4px solid #b8894a; }
+#qrPanel { border-color: #b8894a; }
+#colorTag span { display: inline-block; padding: 4px 20px; border-radius: 22px; background: rgba(8, 6, 16, 0.82); font-size: 26px; text-shadow: none; }

@@ -180,9 +180,8 @@
     if (col && $('glow').getAttribute('data-c') !== col) {
       var h = CC.HEX[col], r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16);
       var rgb = r + ',' + g + ',' + b;
-      $('glow').style.background = 'radial-gradient(ellipse at 50% 45%, rgba(' + rgb + ',0.55) 0%, rgba(' + rgb + ',0.22) 45%, rgba(20,14,50,0.85) 70%)';
-      $('glow').style.borderColor = 'rgba(' + rgb + ',0.9)';
-      $('glow').style.boxShadow = '0 0 0 10px rgba(' + rgb + ',0.18), 0 30px 80px rgba(0,0,0,0.6)';
+      $('ringInner').style.borderColor = 'rgba(' + rgb + ',0.75)';
+      $('lamp').style.background = 'radial-gradient(ellipse at 50% 50%, rgba(' + rgb + ',0.28) 0%, rgba(' + rgb + ',0) 65%)';
       $('glow').setAttribute('data-c', col);
     }
     $('glow').style.opacity = col ? 1 : 0;
@@ -197,10 +196,10 @@
       var host = nameOf(state.hostId);
       if (ps.length === 0) b.innerHTML = 'Grab your phones!';
       else if (ps.length === 1) b.innerHTML = 'Waiting for one more player&hellip;';
-      else b.innerHTML = '<span class="who" style="background:' + seatColor(indexOf(state.hostId)) + ';color:#1a1236">' + esc(host) + '</span> taps START';
+      else b.innerHTML = '<span class="who" style="color:' + seatColor(indexOf(state.hostId)) + '">' + esc(host) + '</span> taps START';
     } else if (state.phase === 'playing') {
       var i = indexOf(state.turn);
-      b.innerHTML = '<span class="who" style="background:' + seatColor(i) + ';color:#1a1236">' + esc(nameOf(state.turn)) + '</span>&rsquo;s turn';
+      b.innerHTML = '<span class="who" style="color:' + seatColor(i) + '">' + esc(nameOf(state.turn)) + '</span>&rsquo;s turn';
     } else {
       b.innerHTML = '';
     }
