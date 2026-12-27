@@ -21,6 +21,7 @@ function attachGame(server, { hostIp, port, log = console.log }) {
   const joinUrl = `http://${hostIp}:${port}/play`;
   const game = new Game();
   const sockets = new Set();          // { ws, role: 'tv'|'player', pid }
+  const tokens = new Map();           // private rejoin token -> public player id
   let qrSvg = null;
   let autoTimer = null;
   QRCode.toString(joinUrl, { type: 'svg', margin: 1, errorCorrectionLevel: 'M',
@@ -96,16 +97,20 @@ function attachGame(server, { hostIp, port, log = console.log }) {
 
     if (m.t === 'join') {
       s.role = 'player';
-      let pid = typeof m.pid === 'string' && game.player(m.pid) ? m.pid : null;
+      // Rejoin with the private token only: public ids are visible to every phone.
+      let token = typeof m.token === 'string' ? m.token : null;
+      let pid = token && tokens.has(token) && game.player(tokens.get(token)) ? tokens.get(token) : null;
       if (!pid) {
         if (!m.name) { send(s.ws, { t: 'need-name', state: { ...game.publicState(), joinUrl } }); return; }
-        pid = crypto.randomBytes(8).toString('hex');
+        pid = crypto.randomBytes(6).toString('hex');
+        token = crypto.randomBytes(16).toString('hex');
         const r = game.addPlayer(pid, m.name);
         if (!r.ok) { send(s.ws, { t: 'error', error: r.error, fatal: true }); return; }
+        tokens.set(token, pid);
       } else if (m.name) game.rename(pid, m.name);
       s.pid = pid;
       game.setConnected(pid, true);
-      send(s.ws, { t: 'you', pid });
+      send(s.ws, { t: 'you', pid, token });
       broadcast();
       return;
     }
@@ -119,13 +124,29 @@ function attachGame(server, { hostIp, port, log = console.log }) {
       case 'keep': reply(s, game.keep(pid)); break;
       case 'lobby': reply(s, game.backToLobby(pid)); break;
       case 'rename': game.rename(pid, m.name); break;
+      case 'famo': {
+        const r = game.famo(pid);
+        if (r.ok) send(s.ws, { t: 'famo', result: r.result, msg: r.msg });
+        else reply(s, r);
+        if (r.result === 'cooldown' || r.result === 'grace' || r.result === 'already' || r.result === 'idle') return; // nothing changed
+        break;
+      }
+      case 'move': reply(s, game.move(pid, String(m.target), Number(m.delta))); break;
+      case 'host': reply(s, game.makeHost(pid, String(m.target))); break;
+      case 'qr': reply(s, game.setJoinOpen(pid, !!m.open)); break;
+      case 'music': reply(s, game.setMusic(pid, !!m.on)); break;
       case 'leave':
         game.removePlayer(pid);
+        for (const [k, v] of tokens) if (v === pid) tokens.delete(k);
         s.pid = null;
         send(s.ws, { t: 'left' });
         break;
       case 'kick':
-        if (pid === game.hostId && game.phase === 'lobby' && m.target !== pid) game.removePlayer(String(m.target));
+        if (pid === game.hostId && m.target !== pid) {
+          game.removePlayer(String(m.target));
+          for (const [k, v] of tokens) if (v === m.target) tokens.delete(k);
+          for (const o of sockets) if (o.pid === m.target) { send(o.ws, { t: 'left' }); o.pid = null; }
+        }
         break;
       default: return;
     }

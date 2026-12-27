@@ -11,12 +11,26 @@
 //  - Reverse with 2 players acts as Skip.
 //  - On your turn you may draw 1 card. If it can be played you may play it or keep it;
 //    if it can't, your turn ends.
-//  - "Last card" is announced automatically, no penalty to remember.
 //  - First to empty their hand wins the round; wins are tallied across rounds.
+//
+// The FAMO! button (Antonio's rules, 2026-12-27):
+//  - Get down to one card and you must hit FAMO! before anyone else does.
+//    You may also hit it on your turn with 2 cards and a playable card ("ready").
+//  - If someone else hits it first, you draw CATCH_PENALTY.
+//  - Hitting it when nobody has an uncalled last card costs the presser FALSE_PENALTY,
+//    EXCEPT within GRACE_MS of someone reaching one card: then extra presses are ignored,
+//    so everyone mashing the button at once doesn't punish the whole table.
+//  - Each phone can press it once every COOLDOWN_MS, so it can't be spammed.
+//  - The host can reorder seats and reopen the QR so new players can join mid-game.
 
 const COLORS = ['red', 'yellow', 'green', 'blue'];
 const MAX_PLAYERS = 10;
 const HAND_SIZE = 7;
+const GRACE_MS = 10000;
+const COOLDOWN_MS = 3000;
+const CATCH_PENALTY = 1;
+const FALSE_PENALTY = 1;
+const MOVES_KEPT = 5;
 
 function buildDeck() {
   const deck = [];
@@ -44,7 +58,7 @@ const isNumber = (card) => /^[0-9]$/.test(card.value);
 class Game {
   constructor(opts = {}) {
     this.rnd = opts.random || Math.random;
-    this.players = [];        // seat order = join order
+    this.players = [];        // seat order
     this.phase = 'lobby';     // lobby | playing | over
     this.hostId = null;
     this.drawPile = [];
@@ -57,18 +71,28 @@ class Game {
     this.round = 0;
     this.event = null;        // last thing that happened, for TV animations
     this.seq = 0;
+    this.moves = [];          // last few moves, newest first, for the phones
+    this.joinOpen = false;    // host reopened the QR during a round
+    this.music = true;
+    this.lastOneAt = -Infinity; // when someone last got down to one card
   }
 
   // ---- players ------------------------------------------------------------
   player(pid) { return this.players.find((p) => p.id === pid) || null; }
 
   addPlayer(pid, name) {
-    if (this.phase !== 'lobby') return { ok: false, error: 'A game is in progress. Wait for the next round.' };
+    if (this.phase !== 'lobby' && !this.joinOpen) return { ok: false, error: 'A round is on. Ask the host to tap "Add a player".' };
     if (this.players.length >= MAX_PLAYERS) return { ok: false, error: 'The table is full (10 players).' };
-    const p = { id: pid, name: cleanName(name), hand: [], connected: true, wins: 0, lastCardSaid: false };
+    const p = { id: pid, name: cleanName(name), hand: [], connected: true, wins: 0,
+      called: false, preCalled: false, oneAt: null, lastFamoAt: -Infinity };
     this.players.push(p);
     if (!this.hostId) this.hostId = pid;
-    this.emit('join', { pid });
+    if (this.phase === 'playing') {
+      this.giveCards(p, HAND_SIZE);
+      this.joinOpen = false;  // one join per tap keeps the QR from lingering over the table
+      this.log({ pid, kind: 'joined' });
+    }
+    this.emit('join', { pid, midGame: this.phase === 'playing' });
     return { ok: true, player: p };
   }
 
@@ -90,6 +114,7 @@ class Game {
       if (n) this.turn = ((this.turn % n) + n) % n;
       if (this.players.length < 2) {
         this.phase = 'over';
+        this.joinOpen = false;
         this.winner = this.players[0] ? this.players[0].id : null;
         if (this.players[0]) this.players[0].wins++;
         this.emit('win', { pid: this.winner, reason: 'others-left' });
@@ -102,13 +127,44 @@ class Game {
   setConnected(pid, on) {
     const p = this.player(pid);
     if (p) p.connected = on;
-    // keep a connected host when possible
     const host = this.player(this.hostId);
     if (on === false && host && host.id === pid) {
       const other = this.players.find((q) => q.connected);
       if (other) this.hostId = other.id;
     }
     if (on && !this.player(this.hostId)) this.hostId = pid;
+  }
+
+  // Host moves a seat one place earlier (-1) or later (+1). Works in the lobby and mid-round.
+  move(pid, target, delta) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can change the order.' };
+    const i = this.players.findIndex((p) => p.id === target);
+    const j = i + (delta < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= this.players.length) return { ok: true };
+    const cur = this.current();
+    [this.players[i], this.players[j]] = [this.players[j], this.players[i]];
+    if (cur) this.turn = this.players.indexOf(cur);
+    this.emit('order', {});
+    return { ok: true };
+  }
+
+  makeHost(pid, target) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can do that.' };
+    if (this.player(target)) this.hostId = target;
+    return { ok: true };
+  }
+
+  setJoinOpen(pid, on) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can add players.' };
+    this.joinOpen = !!on && this.phase !== 'lobby';
+    this.emit(this.joinOpen ? 'qr-open' : 'qr-close', {});
+    return { ok: true };
+  }
+
+  setMusic(pid, on) {
+    if (pid !== this.hostId) return { ok: false, error: 'Only the host can change the music.' };
+    this.music = !!on;
+    return { ok: true };
   }
 
   // ---- round flow -----------------------------------------------------------
@@ -121,11 +177,13 @@ class Game {
     this.winner = null;
     this.drawn = null;
     this.dir = 1;
+    this.joinOpen = false;
+    this.moves = [];
+    this.lastOneAt = -Infinity;
     this.drawPile = shuffle(buildDeck(), this.rnd);
     this.discard = [];
-    for (const p of this.players) { p.hand = []; p.lastCardSaid = false; }
+    for (const p of this.players) { p.hand = []; p.called = false; p.preCalled = false; p.oneAt = null; }
     for (let k = 0; k < HAND_SIZE; k++) for (const p of this.players) p.hand.push(this.drawPile.pop());
-    // first card: always a number card
     let first;
     for (;;) {
       first = this.drawPile.pop();
@@ -134,8 +192,8 @@ class Game {
     }
     this.discard.push(first);
     this.color = first.color;
-    // the player after the host starts, so the host (who pressed start) isn't first every time
-    this.turn = (this.players.findIndex((p) => p.id === this.hostId) + this.round) % this.players.length;
+    // seat 1 starts round 1, then the start moves one seat each round
+    this.turn = (this.round - 1) % this.players.length;
     this.emit('start', { pid: this.current().id });
     return { ok: true };
   }
@@ -147,6 +205,7 @@ class Game {
     for (const p of this.players) p.hand = [];
     this.discard = [];
     this.drawPile = [];
+    this.moves = [];
     this.emit('lobby', {});
     return { ok: true };
   }
@@ -194,11 +253,16 @@ class Game {
       p.hand.push(c);
       got++;
     }
-    if (p.hand.length > 1) p.lastCardSaid = false;
+    if (p.hand.length > 1) { p.called = false; p.oneAt = null; }
     return got;
   }
 
-  play(pid, cardId, chosenColor) {
+  log(m) {
+    this.moves.unshift({ seq: this.seq + 1, ...m });
+    if (this.moves.length > MOVES_KEPT) this.moves.length = MOVES_KEPT;
+  }
+
+  play(pid, cardId, chosenColor, now = Date.now()) {
     if (this.phase !== 'playing') return { ok: false, error: 'Not playing.' };
     const p = this.current();
     if (!p || p.id !== pid) return { ok: false, error: "It's not your turn." };
@@ -215,17 +279,20 @@ class Game {
     this.discard.push(card);
     this.color = card.color === 'wild' ? chosenColor : card.color;
     this.drawn = null;
+    const preCalled = p.preCalled;
+    p.preCalled = false;
 
     const base = { pid, card, color: this.color };
     if (p.hand.length === 0) {
       this.phase = 'over';
+      this.joinOpen = false;
       this.winner = pid;
       p.wins++;
-      // a final +2/+4 still lands, for the fun of it
       if (card.value === 'draw2' || card.value === 'wild4') {
         const victim = this.players[this.nextIndex()];
         this.giveCards(victim, card.value === 'draw2' ? 2 : 4);
       }
+      this.log({ pid, kind: 'play', card, color: this.color, won: true });
       this.emit('win', { ...base, reason: 'empty-hand' });
       return { ok: true };
     }
@@ -253,7 +320,14 @@ class Game {
       if (card.color === 'wild') ev = 'wild';
     }
     const extra = { ...base, target: target ? target.id : null, drew, next: this.current().id };
-    if (p.hand.length === 1 && !p.lastCardSaid) { p.lastCardSaid = true; extra.lastCard = true; }
+    if (p.hand.length === 1) {
+      p.oneAt = now;
+      this.lastOneAt = now;
+      p.called = !!preCalled;
+      extra.lastCard = true;
+      extra.called = p.called;
+    }
+    this.log({ pid, kind: 'play', card, color: this.color, target: extra.target, drew, called: extra.called });
     this.emit(ev, extra);
     return { ok: true };
   }
@@ -263,14 +337,17 @@ class Game {
     const p = this.current();
     if (!p || p.id !== pid) return { ok: false, error: "It's not your turn." };
     if (this.drawn && this.drawn.pid === pid) return { ok: false, error: 'You already drew. Play it or keep it.' };
+    p.preCalled = false;
     const c = this.takeFromPile();
-    if (!c) { // nothing left anywhere: just pass
+    if (!c) {
       this.turn = this.nextIndex();
+      this.log({ pid, kind: 'pass' });
       this.emit('pass', { pid, next: this.current().id });
       return { ok: true };
     }
     p.hand.push(c);
-    p.lastCardSaid = false;
+    p.called = false; p.oneAt = null;
+    this.log({ pid, kind: 'draw' });
     if (this.canPlay(c)) {
       this.drawn = { pid, cardId: c.id };
       this.emit('draw', { pid, canPlay: true });
@@ -285,8 +362,56 @@ class Game {
     if (!this.drawn || this.drawn.pid !== pid) return { ok: false, error: 'Nothing to keep.' };
     this.drawn = null;
     this.turn = this.nextIndex();
+    this.log({ pid, kind: 'pass' });
     this.emit('pass', { pid, next: this.current().id });
     return { ok: true };
+  }
+
+  // The FAMO! button. Returns { ok, result, msg } for the presser's phone.
+  famo(pid, now = Date.now()) {
+    const p = this.player(pid);
+    if (!p) return { ok: false, error: 'Not at the table.' };
+    if (this.phase !== 'playing') return { ok: true, result: 'idle', msg: 'Save it for the game!' };
+    if (now - p.lastFamoAt < COOLDOWN_MS) {
+      return { ok: true, result: 'cooldown', msg: 'Easy! One FAMO every 3 seconds.' };
+    }
+    p.lastFamoAt = now;
+
+    // 1) Calling your own last card
+    if (p.hand.length === 1 && !p.called) {
+      p.called = true;
+      this.log({ pid, kind: 'famo' });
+      this.emit('famo-call', { pid });
+      return { ok: true, result: 'called', msg: 'FAMO! You called it in time.' };
+    }
+    if (p.hand.length === 1 && p.called) return { ok: true, result: 'already', msg: 'You already called FAMO!' };
+    // 2) Calling it early: your turn, 2 cards, and one of them can be played
+    if (p.hand.length === 2 && this.current() === p && this.playable(pid).length && !this.drawn) {
+      p.preCalled = true;
+      this.emit('famo-ready', { pid });
+      return { ok: true, result: 'ready', msg: 'FAMO ready! Now play your card.' };
+    }
+    // 3) Catching someone who forgot (the most recent one)
+    let target = null;
+    for (const q of this.players) {
+      if (q !== p && q.hand.length === 1 && !q.called && (!target || q.oneAt > target.oneAt)) target = q;
+    }
+    if (target) {
+      const drew = this.giveCards(target, CATCH_PENALTY);
+      target.called = false;
+      this.log({ pid, kind: 'catch', target: target.id, drew });
+      this.emit('famo-catch', { pid, target: target.id, drew });
+      return { ok: true, result: 'caught', msg: 'Caught ' + target.name + '! They draw ' + drew + '.' };
+    }
+    // 4) Grace period after someone got to one card: free presses
+    if (now - this.lastOneAt < GRACE_MS) {
+      return { ok: true, result: 'grace', msg: 'Too slow, it was already settled.' };
+    }
+    // 5) False alarm
+    const drew = this.giveCards(p, FALSE_PENALTY);
+    this.log({ pid, kind: 'false', drew });
+    this.emit('famo-false', { pid, drew });
+    return { ok: true, result: 'false', msg: 'Nobody had one card! You draw ' + drew + '.' };
   }
 
   // A disconnected player's turn is taken for them so the table doesn't stall.
@@ -304,7 +429,7 @@ class Game {
   }
 
   // ---- views ------------------------------------------------------------------
-  publicState() {
+  publicState(now = Date.now()) {
     const cur = this.current();
     return {
       phase: this.phase,
@@ -312,6 +437,7 @@ class Game {
       hostId: this.hostId,
       players: this.players.map((p) => ({
         id: p.id, name: p.name, count: p.hand.length, connected: p.connected, wins: p.wins,
+        called: p.hand.length === 1 && p.called,
       })),
       turn: this.phase === 'playing' && cur ? cur.id : null,
       dir: this.dir,
@@ -320,10 +446,14 @@ class Game {
       pile: this.drawPile.length,
       winner: this.winner,
       event: this.event,
+      moves: this.moves,
+      joinOpen: this.joinOpen,
+      music: this.music,
+      graceLeft: Math.max(0, Math.round(GRACE_MS - (now - this.lastOneAt))),
     };
   }
 
-  privateState(pid) {
+  privateState(pid, now = Date.now()) {
     const p = this.player(pid);
     if (!p) return null;
     return {
@@ -332,6 +462,9 @@ class Game {
       playable: this.playable(pid),
       drawnCardId: this.drawn && this.drawn.pid === pid ? this.drawn.cardId : null,
       isHost: this.hostId === pid,
+      called: p.called,
+      preCalled: p.preCalled,
+      famoCooldown: Math.max(0, Math.round(COOLDOWN_MS - (now - p.lastFamoAt))),
     };
   }
 }
@@ -347,4 +480,4 @@ function sortHand(h) {
   return h.slice().sort((a, b) => ORDER[a.color] - ORDER[b.color] || VORDER(a.value) - VORDER(b.value));
 }
 
-module.exports = { Game, buildDeck, COLORS, MAX_PLAYERS };
+module.exports = { Game, buildDeck, COLORS, MAX_PLAYERS, GRACE_MS, COOLDOWN_MS };

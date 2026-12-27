@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/game/play.css">
 </head>
 <body>
-  <div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="sparks"></div></div>
 
   <!-- join -->
   <section id="join" class="screen">
@@ -18,7 +18,7 @@
     <div id="joinCards"></div>
     <form id="joinForm" autocomplete="off">
       <input id="name" maxlength="14" placeholder="Your name" autocapitalize="words" enterkeyhint="go">
-      <button id="joinBtn" class="big yellow" type="submit">JOIN</button>
+      <button id="joinBtn" class="big yellow" type="submit">JOIN THE TABLE</button>
     </form>
     <p id="joinMsg" class="msg"></p>
   </section>
@@ -27,8 +27,8 @@
   <section id="lobby" class="screen">
     <div class="logo small"><span class="l1">FA</span><span class="l2">MO</span><span class="l3">!</span></div>
     <h2 id="youAre"></h2>
-    <p class="sub">Look at the TV &mdash; you&rsquo;re at the table!</p>
-    <ul id="lobbyList"></ul>
+    <p class="sub" id="lobbySub">Look at the TV &mdash; you&rsquo;re at the table!</p>
+    <ul id="lobbyList" class="plist"></ul>
     <button id="startBtn" class="big green">START GAME</button>
     <p id="lobbyWait" class="msg"></p>
     <button id="leaveBtn" class="link">Leave the table</button>
@@ -39,12 +39,18 @@
     <div id="topbar">
       <div id="topCard"></div>
       <div id="status"><div id="statusMain"></div><div id="statusSub"></div></div>
+      <button id="menuBtn" class="iconbtn" aria-label="Host menu">&#9881;</button>
     </div>
+    <div id="movesWrap"><div class="cap">LAST MOVES</div><div id="moves"></div></div>
     <div id="others"></div>
     <div id="hand"></div>
     <div id="actions">
-      <button id="drawBtn" class="big blue">DRAW A CARD</button>
-      <button id="keepBtn" class="big grey">KEEP IT &amp; PASS</button>
+      <div class="row">
+        <button id="drawBtn" class="big blue">DRAW</button>
+        <button id="keepBtn" class="big grey">KEEP &amp; PASS</button>
+        <div id="waitNote"></div>
+        <button id="famoBtn"><span class="t">FAMO!</span><span class="cd"></span></button>
+      </div>
     </div>
   </section>
 
@@ -58,7 +64,7 @@
   </section>
 
   <!-- colour picker -->
-  <div id="picker">
+  <div id="picker" class="modal">
     <div class="sheet">
       <h3>Pick a colour</h3>
       <div class="swatches">
@@ -69,10 +75,23 @@
     </div>
   </div>
 
+  <!-- host menu -->
+  <div id="hostMenu" class="modal">
+    <div class="sheet">
+      <h3>Host controls</h3>
+      <button id="qrBtn" class="big yellow">ADD A PLAYER (show QR)</button>
+      <button id="musicBtn" class="big grey">MUSIC: ON</button>
+      <div class="cap left">SEAT ORDER</div>
+      <ul id="orderList" class="plist"></ul>
+      <button id="menuClose" class="big grey">DONE</button>
+    </div>
+  </div>
+
   <div id="toast"></div>
   <div id="conn">Reconnecting&hellip;</div>
 
   <script src="/game/cards.js"></script>
+  <script src="/game/sfx.js"></script>
   <script src="/game/play.js"></script>
 </body>
 </html>

@@ -31,32 +31,23 @@
     $('ringInner').innerHTML = html;
   })();
 
-  // ---- sound (tiny synth, no files) ------------------------------------------------
-  var actx = null;
-  try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-  function tone(freq, start, dur, type, vol) {
-    if (!actx) return;
-    var t = actx.currentTime + (start || 0);
-    var o = actx.createOscillator(), g = actx.createGain();
-    o.type = type || 'sine';
-    o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(actx.destination);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  var SFX = {
-    card: function () { tone(520, 0, 0.12, 'triangle', 0.15); tone(780, 0.05, 0.12, 'triangle', 0.1); },
-    join: function () { tone(660, 0, 0.15, 'sine'); tone(990, 0.1, 0.2, 'sine'); },
-    draw: function () { tone(300, 0, 0.1, 'triangle', 0.12); },
-    power: function () { tone(220, 0, 0.25, 'sawtooth', 0.12); tone(330, 0.08, 0.25, 'sawtooth', 0.12); tone(440, 0.16, 0.35, 'sawtooth', 0.12); },
-    big: function () { tone(110, 0, 0.5, 'sawtooth', 0.2); tone(165, 0, 0.5, 'square', 0.08); tone(880, 0.1, 0.3, 'triangle', 0.12); },
-    wild: function () { var n = [523, 659, 784, 1047]; for (var i = 0; i < 4; i++) tone(n[i], i * 0.08, 0.2, 'triangle', 0.13); },
-    one: function () { tone(988, 0, 0.12, 'square', 0.08); tone(988, 0.16, 0.12, 'square', 0.08); },
-    win: function () { var n = [523, 659, 784, 1047, 784, 1047]; for (var i = 0; i < n.length; i++) tone(n[i], i * 0.14, 0.3, 'triangle', 0.16); },
-    turn: function () { tone(740, 0, 0.1, 'sine', 0.08); }
-  };
+  // ---- sound: shared synth in sfx.js ---------------------------------------------
+  var SFX = { };
+  ['card', 'join', 'draw', 'deal', 'turn', 'skip', 'reverse', 'big', 'wild', 'famo', 'catch', 'oops', 'one', 'win'].forEach(function (n) {
+    SFX[n] = function () { window.SFX.play(n); };
+  });
+  SFX.power = SFX.skip;
+
+  // sparkles drifting up the background
+  (function () {
+    var h = '';
+    for (var i = 0; i < 26; i++) {
+      h += '<i style="left:' + Math.round(Math.random() * 1920) + 'px;-webkit-animation-duration:' + (9 + Math.random() * 10).toFixed(1) +
+        's;animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;-webkit-animation-delay:-' + (Math.random() * 15).toFixed(1) +
+        's;animation-delay:-' + (Math.random() * 15).toFixed(1) + 's"></i>';
+    }
+    $('sparks').innerHTML = h;
+  })();
 
   // ---- state ----------------------------------------------------------------------
   var state = null, lastSeq = 0, first = true;
@@ -110,7 +101,8 @@
       if (!el) {
         el = document.createElement('div');
         el.className = 'seat' + (first ? '' : ' new');
-        el.innerHTML = '<div class="fan"></div><div class="avatar"><div class="order"></div><div class="init"></div><div class="count"></div></div>' +
+        el.innerHTML = '<div class="fan"></div><div class="spinring"></div><div class="avatar"><div class="order"></div><div class="init"></div><div class="count"></div></div>' +
+          '<div class="famotag">FAMO!</div>' +
           '<div class="name"></div><div class="tag"></div>';
         box.appendChild(el);
         seatEls[p.id] = el;
@@ -142,6 +134,7 @@
         el.querySelector('.fan').innerHTML = '';
       }
       lastCounts[p.id] = p.count;
+      el.querySelector('.famotag').style.display = p.called && state.phase === 'playing' ? 'block' : 'none';
 
       var cls = 'seat';
       if (state.turn === p.id) cls += ' active';
@@ -206,6 +199,21 @@
   }
 
   // ---- animations ------------------------------------------------------------------------
+  function burst(color) {
+    var b = document.createElement('div');
+    b.className = 'burst';
+    b.style.borderColor = color;
+    b.style.left = (DISCARD.x - 150) + 'px'; b.style.top = (DISCARD.y - 150) + 'px';
+    $('fx').appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 800);
+  }
+  function sweep(color) {
+    var w = $('sweep');
+    w.style.backgroundColor = color;
+    w.className = '';
+    void w.offsetWidth;
+    w.className = 'go';
+  }
   function fly(html, from, to, rot, delay, size) {
     setTimeout(function () {
       var d = document.createElement('div');
@@ -217,7 +225,7 @@
       d.style.top = (from.y - h / 2) + 'px';
       $('fx').appendChild(d);
       setTimeout(function () {
-        var t = 'translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px) rotate(' + (rot || 0) + 'deg)';
+        var t = 'translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px) rotate(' + ((rot || 0) + (size ? 0 : 360)) + 'deg)';
         d.style.webkitTransform = t; d.style.transform = t;
       }, 30);
       setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 650);
@@ -229,6 +237,7 @@
     var o = $('overlay');
     $('ovBig').innerHTML = big;
     $('ovBig').style.color = color || '#fff';
+    $('ovBig').setAttribute('data-c', color || '#fff');
     $('ovSmall').innerHTML = small || '';
     o.className = '';
     void o.offsetWidth; // restart the animation
@@ -268,10 +277,36 @@
     var tgt = ev.target ? esc(nameOf(ev.target)) : '';
     var col = ev.color ? CC.HEX[ev.color] : '#fff';
     var from = seatPos[ev.pid];
-    if (ev.card && from) { fly(CC.cardHTML(ev.card), from, DISCARD, tilt(ev.card.id) / 3); }
+    if (ev.card && from) {
+      fly(CC.cardHTML(ev.card), from, DISCARD, tilt(ev.card.id) / 3);
+      setTimeout(function () { burst(col); }, 520);
+    }
 
     switch (ev.type) {
-      case 'join': SFX.join(); break;
+      case 'join':
+        SFX.join();
+        if (ev.midGame) { announce('HI!', who + ' joined the game', '#16b864'); drawFly(ev.pid, 7, 600); }
+        break;
+      case 'order': SFX.draw(); break;
+      case 'famo-call':
+        SFX.famo();
+        announce('FAMO!', who + ' is on one card!', '#ff3d6e', 'famo');
+        seatFx(ev.pid, 'shake', null);
+        break;
+      case 'famo-ready':
+        SFX.one();
+        seatFx(ev.pid, null, '<div class="bubble">READY&hellip;</div>', 2200);
+        break;
+      case 'famo-catch':
+        SFX['catch']();
+        announce('CAUGHT!', who + ' caught ' + tgt + '! +' + (ev.drew || 1), '#ff9f1a'); quake();
+        seatFx(ev.target, 'shake', '<div class="stamp">+' + (ev.drew || 1) + '</div>'); drawFly(ev.target, ev.drew || 1, 300);
+        break;
+      case 'famo-false':
+        SFX.oops();
+        announce('OOPS!', who + ' yelled FAMO for nothing! +' + (ev.drew || 1), '#b78cff');
+        seatFx(ev.pid, 'shake', '<div class="stamp">+' + (ev.drew || 1) + '</div>'); drawFly(ev.pid, ev.drew || 1, 300);
+        break;
       case 'start':
         SFX.wild();
         announce('GO!', esc(nameOf(ev.pid)) + ' goes first', '#ffd84d');
@@ -297,19 +332,21 @@
       case 'wild4':
         SFX.big();
         setTimeout(function () {
-          announce('+4', tgt + ' draws 4! Colour is now <b style="color:' + col + '">' + CC.NAMES[ev.color] + '</b>', col); quake();
+          sweep(col); announce('+4', tgt + ' draws 4! Colour is now <b style="color:' + col + '">' + CC.NAMES[ev.color] + '</b>', col); quake();
           seatFx(ev.target, 'shake', '<div class="stamp">+4</div>'); drawFly(ev.target, ev.drew || 4, 500);
         }, 350);
         break;
       case 'wild':
         SFX.wild();
-        setTimeout(function () { announce(CC.NAMES[ev.color] + '!', who + ' changed the colour', col); }, 350);
+        setTimeout(function () { sweep(col); announce(CC.NAMES[ev.color] + '!', who + ' changed the colour', col); }, 350);
         break;
       case 'reshuffle': announce('SHUFFLE', 'The pile was reshuffled', '#5cc2ff'); break;
       case 'win': SFX.win(); break;
     }
-    if (ev.lastCard) {
-      setTimeout(function () { SFX.one(); seatFx(ev.pid, null, '<div class="bubble">ONE CARD!</div>', 3200); }, 900);
+    if (ev.lastCard && ev.called) {
+      setTimeout(function () { SFX.famo(); announce('FAMO!', who + ' called it early!', '#ff3d6e', 'famo'); }, 900);
+    } else if (ev.lastCard) {
+      setTimeout(function () { SFX.one(); }, 700);
     }
   }
 
@@ -346,13 +383,16 @@
   function render(s) {
     var prev = state;
     state = s;
-    if (!qrLoaded) { $('qr').src = '/game/qr.svg?_=' + Date.now(); qrLoaded = true; }
+    if (!qrLoaded) { $('qr').src = $('qr2').src = '/game/qr.svg?_=' + Date.now(); qrLoaded = true; }
     $('url').innerHTML = esc(s.joinUrl.replace(/^http:\/\//, '')) +
       (s.players.length ? ' &middot; ' + s.players.length + ' joined' : ' &middot; 2 to 10 players');
     var lobby = s.phase === 'lobby';
     $('lobby').style.display = lobby ? 'block' : 'none';
     $('lobbyHint').innerHTML = lobby ? (s.players.length ? s.players.length + ' joined &middot; up to 10 players' : '2 to 10 players') : '';
     $('center').style.display = lobby ? 'none' : 'block';
+    $('qrPanel').style.display = !lobby && s.joinOpen ? 'block' : 'none';
+    $('qrPanelUrl').textContent = s.joinUrl.replace(/^http:\/\//, '');
+    window.SFX.music(!!s.music);
     $('ring').style.opacity = s.phase === 'playing' ? 1 : 0;
     $('roundTag').textContent = s.round ? 'Round ' + s.round : '';
     if (lobby || (prev && prev.round !== s.round)) { history = []; }

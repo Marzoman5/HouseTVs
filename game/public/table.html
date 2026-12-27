@@ -10,7 +10,8 @@
 </head>
 <body>
   <div id="stage">
-    <div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+    <div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div id="sparks"></div><div id="vignette"></div></div>
+    <div id="sweep"></div>
     <div id="glow"></div>
     <div id="ring"><div id="ringInner"></div></div>
 
@@ -35,6 +36,7 @@
     </div>
 
     <div id="seats"></div>
+    <div id="qrPanel"><div class="qtitle">Scan to join the game!</div><div class="qbox"><img id="qr2" alt=""></div><div id="qrPanelUrl"></div><div class="qsub">You&rsquo;ll get 7 cards and the next seat</div></div>
     <div id="fx"></div>
     <div id="overlay"><div id="ovBig"></div><div id="ovSmall"></div></div>
     <div id="winner"><div id="winTitle"></div><div id="winSub"></div><div id="winBoard"></div><div id="winHint"></div></div>
@@ -42,6 +44,7 @@
     <div id="offline">Reconnecting to the game server&hellip;</div>
   </div>
   <script src="/game/cards.js"></script>
+  <script src="/game/sfx.js"></script>
   <script src="/game/table.js"></script>
 </body>
 </html>
