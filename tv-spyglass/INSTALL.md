@@ -12,21 +12,25 @@ a 5x5 board of words). Original name, look and 443-word list. Runs next to Famo!
 
 ## How to play
 1. Open Spyglass on the TV. Everyone scans the QR and types a name.
-2. The first phone to join is the **host**. The host moves people between **EMBER** and **TIDE** (→ button),
-   picks each team's clue-giver (🔍), renames (✎) or removes (✕) players, or taps SHUFFLE TEAMS. Then START.
+2. On the teams screen **everyone picks their own team** (EMBER / TIDE buttons) and one person per team taps
+   **I'll give the clues this round**. The first phone to join is the **host**: it can also move anyone (→),
+   pick clue-givers (🔍), rename (✎), remove (✕) or SHUFFLE TEAMS, then taps START.
 3. Clue-givers see the key on their phone: coloured edges for each team's words, beige for bystanders,
    the black card is the **trap**. They type a one-word clue and a number.
-4. Guessers tap a word, then tap it again to turn it over. Up to number+1 guesses (0 = no limit).
+4. Guessers tap a word to pick it, then press the big **REVEAL** button. Up to number+1 guesses (0 = no limit).
    - Your word: keep going. Bystander: turn over. Other team's word: turn over (it counts for them).
    - The trap: your team loses at once.
-   - END OUR TURN stops early.
+   - **WE'RE DONE · END OUR TURN** stops guessing early (shown when no word is picked).
 5. First team to find all its words wins. The team going first has 9 words, the other 8; teams alternate first.
 
 **Teams:** any sizes of 2 or more (2v2, 2v3, 3v5…). A team of one can't play (nobody to give clues to).
 **Everyone on one team** (good for 2–3 people): you play together against the computer "shadow" team, which turns
 over one of its own words after each of your turns. Find yours first.
 
-**Host menu (⚙ during a game):** NEW BOARD (same teams), BACK TO TEAMS / QR CODE, TV music on/off, team editor.
+**After each game** the host taps **NEXT ROUND**: back to the teams screen, where the clue-giver job has already
+moved to the next person on each team. Anyone can still switch team or take the clue job before START.
+**Host menu (⚙ during a game):** NEXT ROUND (teams & clue-givers), QUICK NEW BOARD (clue-givers rotate, no teams
+screen), TV music on/off, team editor.
 If the host's phone drops, they keep host for 20 s, then it moves to someone online.
 A phone that reloads or switches apps rejoins its seat; typing the same name also takes back an away seat.
 

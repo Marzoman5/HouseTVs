@@ -25,6 +25,15 @@ input:focus { border-color: #ffd36b; }
 .badge .ic { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
 .cap { font-size: 11px; letter-spacing: 3px; opacity: 0.55; font-weight: 800; text-align: left; margin: 18px 4px 6px; }
 
+/* your own team + clue job (lobby, everyone) */
+#mine { max-width: 380px; margin: 14px auto 0; }
+#mine .cap { text-align: center; margin-top: 4px; }
+.pick2 { display: flex; }
+.tb { flex: 1; margin: 0 4px; padding: 14px 6px; border-radius: 16px; border: 3px solid transparent; font-family: 'SG Display', sans-serif; font-size: 20px;
+  letter-spacing: 2px; color: #fff; background: rgba(255, 255, 255, 0.07); }
+.tb .ic { display: inline-block; width: 20px; height: 20px; vertical-align: -3px; margin-right: 6px; }
+.tb.on { border-color: #fff; }
+#clueMe.on { background: #ffd36b; color: #141a33; border-color: #ffd36b; }
 /* team editor */
 .team { text-align: left; margin-top: 14px; padding: 10px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 2px solid transparent; }
 .team h4 { margin: 2px 6px 8px; font-family: 'SG Display', 'Arial Black', sans-serif; font-weight: normal; font-size: 20px; letter-spacing: 3px; }
@@ -59,7 +68,7 @@ input:focus { border-color: #ffd36b; }
 .tile.up, .tile.shown { opacity: 0.55; }
 .tile.up.k-x { opacity: 0.6; }
 .tile.pick { outline: 3px solid #ffd36b; outline-offset: 1px; transform: scale(1.06); z-index: 2; }
-.tile.pick::after { content: 'TAP TO REVEAL'; position: absolute; left: 0; right: 0; bottom: 2px; font-size: 7px; letter-spacing: 0.5px; opacity: 0.8; }
+
 .tile.can { box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25); }
 #act { flex: none; margin-top: 8px; padding-bottom: env(safe-area-inset-bottom); }
 #clueForm { display: none; }
@@ -68,7 +77,8 @@ input:focus { border-color: #ffd36b; }
 #nums button { width: 34px; height: 38px; margin: 3px; border-radius: 10px; border: 2px solid rgba(244, 236, 220, 0.2); background: rgba(255, 255, 255, 0.06);
   color: #fff; font-family: 'SG Display', sans-serif; font-size: 18px; }
 #nums button.on { background: #ffd36b; color: #141a33; border-color: #ffd36b; }
-#passBtn { display: none; }
+#passBtn, #revealBtn, #nextBtn { display: none; }
+#revealBtn { font-size: 22px; }
 
 .modal { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 50; }
 .modal.on { display: block; }

@@ -140,7 +140,7 @@
     $('winTitle').style.color = tm.color;
     var loser = T[s.winner === 'a' ? 'b' : 'a'].name;
     $('winSub').innerHTML = s.why === 'trap' ? loser + ' found the trap!' : (s.shadow === s.winner ? 'It found all its words first' : 'Every word found');
-    $('winHint').innerHTML = 'The host can start a new board from their phone';
+    $('winHint').innerHTML = 'Next round: pick teams and clue-givers on your phones';
   }
 
   function onEvent(ev) {

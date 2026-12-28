@@ -25,6 +25,11 @@
   <section id="lobby" class="screen">
     <div class="logo small"><span class="lens"></span>SPYGLASS</div>
     <div id="meBadge" class="badge"></div>
+    <div id="mine">
+      <div class="cap">YOUR TEAM</div>
+      <div class="pick2"><button id="pickA" class="tb"></button><button id="pickB" class="tb"></button></div>
+      <button id="clueMe" class="big ghost"></button>
+    </div>
     <p id="lobbySub" class="sub"></p>
     <div id="teamsBox"></div>
     <div id="hostLobby">
@@ -49,7 +54,9 @@
         <div id="nums"></div>
         <button id="sendClue" class="big gold" type="submit">GIVE CLUE</button>
       </form>
-      <button id="passBtn" class="big ghost">END OUR TURN</button>
+      <button id="revealBtn" class="big gold"></button>
+      <button id="passBtn" class="big ghost">&#9995; WE&rsquo;RE DONE &middot; END OUR TURN</button>
+      <button id="nextBtn" class="big gold">NEXT ROUND &rarr;</button>
       <p id="actNote" class="msg"></p>
     </div>
   </section>
@@ -58,8 +65,8 @@
   <div id="hostMenu" class="modal">
     <div class="sheet">
       <h3>Host controls</h3>
-      <button id="newBtn" class="big gold">NEW BOARD (same teams)</button>
-      <button id="lobbyBtn" class="big ghost">BACK TO TEAMS / QR CODE</button>
+      <button id="lobbyBtn" class="big gold">NEXT ROUND &rarr; pick teams &amp; clue-givers</button>
+      <button id="newBtn" class="big ghost">QUICK NEW BOARD (clue-givers rotate)</button>
       <button id="musicBtn" class="big ghost">TV MUSIC: ON</button>
       <div class="cap">TEAMS</div>
       <div id="teamsBox2"></div>

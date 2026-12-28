@@ -91,8 +91,10 @@ class Spyglass {
   // ---- host controls ------------------------------------------------------------
   isHost(pid) { return pid === this.hostId; }
 
+  // Before a round anyone can switch their own team; the host can move anyone, any time.
   setTeam(pid, target, team) {
-    if (!this.isHost(pid)) return { ok: false, error: 'Only the host can change teams.' };
+    const self = pid === target && this.phase !== 'playing';
+    if (!this.isHost(pid) && !self) return { ok: false, error: this.phase === 'playing' ? 'Teams are set until the round ends.' : 'Only the host can move other players.' };
     const p = this.player(target);
     if (!p || TEAMS.indexOf(team) < 0) return { ok: false, error: 'No such player.' };
     if (p.team === team) return { ok: true };
@@ -104,8 +106,10 @@ class Spyglass {
     return { ok: true };
   }
 
+  // Before a round anyone can take the clue-giver job for their own team.
   setClueGiver(pid, target) {
-    if (!this.isHost(pid)) return { ok: false, error: 'Only the host can pick clue-givers.' };
+    const self = pid === target && this.phase !== 'playing';
+    if (!this.isHost(pid) && !self) return { ok: false, error: this.phase === 'playing' ? 'Clue-givers are set until the round ends.' : 'Only the host can pick for someone else.' };
     const p = this.player(target);
     if (!p) return { ok: false, error: 'No such player.' };
     for (const q of this.teamOf(p.team)) q.clue = false;
@@ -272,15 +276,30 @@ class Spyglass {
 
   remaining(t) { return this.board.filter((c) => c.kind === t && !c.up).length; }
 
-  // Host: new board right now with the same teams.
+  // Host: new board right now with the same teams (clue-givers move on to the next player).
   restart(pid) {
     if (!this.isHost(pid)) return { ok: false, error: 'Only the host can do that.' };
+    if (this.round > 0) this.rotateClueGivers();
     this.phase = 'over';
     return this.start(pid);
   }
 
+  // Each team's clue-giver job passes to the next player on that team.
+  rotateClueGivers() {
+    for (const t of TEAMS) {
+      const m = this.teamOf(t);
+      if (m.length < 2) continue;
+      const i = m.findIndex((p) => p.clue);
+      for (const p of m) p.clue = false;
+      m[(i + 1) % m.length].clue = true;
+    }
+  }
+
+  // Host: back to the teams screen for the next round. After a game the clue-givers rotate,
+  // then anyone can still switch team or take the clue job before the host starts.
   backToLobby(pid) {
     if (!this.isHost(pid)) return { ok: false, error: 'Only the host can do that.' };
+    if (this.phase !== 'lobby' && this.round > 0) this.rotateClueGivers();
     this.phase = 'lobby';
     this.board = []; this.turn = null; this.step = null; this.clue = null; this.winner = null; this.log = [];
     this.emit('lobby', {});

@@ -86,13 +86,23 @@
   }
   $('teamsBox').addEventListener('click', onTeams);
   $('teamsBox2').addEventListener('click', onTeams);
+  $('pickA').onclick = function () { if (me.team !== 'a') { send({ t: 'team', target: pid, team: 'a' }); SFX.play('tap'); } };
+  $('pickB').onclick = function () { if (me.team !== 'b') { send({ t: 'team', target: pid, team: 'b' }); SFX.play('tap'); } };
+  $('clueMe').onclick = function () { if (!me.clue) { send({ t: 'cluegiver', target: pid }); SFX.play('tap'); } };
   $('shuffleBtn').onclick = function () { send({ t: 'shuffle' }); buzz(20); };
   $('startBtn').onclick = function () { send({ t: 'start' }); buzz(30); };
 
   function renderLobby() {
     badge($('meBadge'));
-    $('lobbySub').innerHTML = me.isHost ? 'You&rsquo;re the host: move people between teams and pick who gives the clues (&#128269;).'
-      : 'Waiting for ' + esc(nm(state.hostId)) + ' to set the teams and start. Watch the TV!';
+    var pa = $('pickA'), pb = $('pickB');
+    pa.innerHTML = '<span class="ic">' + ICON.a + '</span>' + T.a.name; pb.innerHTML = '<span class="ic">' + ICON.b + '</span>' + T.b.name;
+    pa.className = 'tb' + (me.team === 'a' ? ' on' : ''); pb.className = 'tb' + (me.team === 'b' ? ' on' : '');
+    pa.style.background = me.team === 'a' ? T.a.color : 'rgba(255,255,255,0.07)';
+    pb.style.background = me.team === 'b' ? T.b.color : 'rgba(255,255,255,0.07)';
+    $('clueMe').className = 'big ghost' + (me.clue ? ' on' : '');
+    $('clueMe').innerHTML = me.clue ? '&#128269; You give the clues this round &#10003;' : '&#128269; I&rsquo;ll give the clues this round';
+    $('lobbySub').innerHTML = me.isHost ? 'Everyone picks their team and who gives the clues. You can also move people below, then START.'
+      : 'Pick your team. One person per team gives the clues. ' + esc(nm(state.hostId)) + ' starts the round.';
     $('teamsBox').innerHTML = teamsHTML(me.isHost);
     $('hostLobby').style.display = me.isHost ? 'block' : 'none';
     $('startBtn').disabled = !!state.canStart;
@@ -103,8 +113,9 @@
   $('menuBtn').onclick = function () { SFX.play('tap'); renderMenu(); $('hostMenu').className = 'modal on'; };
   $('menuClose').onclick = function () { $('hostMenu').className = 'modal'; };
   $('hostMenu').addEventListener('click', function (e) { if (e.target === this) this.className = 'modal'; });
-  $('newBtn').onclick = function () { if (state.phase !== 'playing' || confirm('Deal a new board now?')) { send({ t: 'restart' }); $('hostMenu').className = 'modal'; } };
-  $('lobbyBtn').onclick = function () { if (state.phase !== 'playing' || confirm('End this game and go back to the teams screen?')) { send({ t: 'lobby' }); $('hostMenu').className = 'modal'; } };
+  $('newBtn').onclick = function () { if (state.phase !== 'playing' || confirm('Deal a new board now? This game ends.')) { send({ t: 'restart' }); $('hostMenu').className = 'modal'; } };
+  $('lobbyBtn').onclick = function () { if (state.phase !== 'playing' || confirm('End this game and go to the teams screen?')) { send({ t: 'lobby' }); $('hostMenu').className = 'modal'; } };
+  $('nextBtn').onclick = function () { send({ t: 'lobby' }); SFX.play('tap'); };
   $('musicBtn').onclick = function () { send({ t: 'music', on: !state.music }); };
   function renderMenu() {
     if (!state || !me) return;
@@ -131,7 +142,7 @@
     send({ t: 'clue', word: w, n: num });
     $('clueWord').blur();
   });
-  $('passBtn').onclick = function () { if (confirm('End your team\u2019s turn?')) { send({ t: 'pass' }); pick = -1; } };
+  $('passBtn').onclick = function () { if (confirm('Stop guessing? The other team goes next.')) { send({ t: 'pass' }); pick = -1; } };
 
   $('grid').addEventListener('click', function (e) {
     var el = e.target;
@@ -145,10 +156,14 @@
       return;
     }
     if (state.board[i].up) return;
-    if (pick === i) { send({ t: 'guess', idx: i }); pick = -1; buzz(30); SFX.play('card'); }
-    else { pick = i; buzz(10); SFX.play('tap'); }
+    pick = pick === i ? -1 : i; // tap again to un-pick
+    buzz(10); SFX.play('tap');
     renderGame();
   });
+  $('revealBtn').onclick = function () {
+    if (pick < 0 || !canGuess()) return;
+    send({ t: 'guess', idx: pick }); pick = -1; buzz(30); SFX.play('card');
+  };
   function canGuess() { return state.phase === 'playing' && state.turn === me.team && !me.clue && state.step === 'guess'; }
 
   function renderGame() {
@@ -160,14 +175,14 @@
       var won = s.winner === me.team;
       main = won ? 'Your team wins!' : (s.shadow === s.winner ? 'The shadow wins' : T[s.winner].name + ' wins');
       sub = s.why === 'trap' ? 'Someone found the trap!' : 'All words found';
-      if (me.isHost) sub += ' &middot; tap &#9881; for a new board';
+      sub += me.isHost ? '' : ' &middot; waiting for ' + esc(nm(s.hostId)) + ' to start the next round';
     } else if (s.step === 'clue') {
       if (mine && me.clue) { main = 'Your clue!'; sub = 'Coloured edges show your team&rsquo;s words. Avoid the black one.'; }
       else { main = (mine ? 'Your' : tm.name + '&rsquo;s') + ' clue-giver is thinking'; sub = mine ? 'Get ready to guess' : 'Talk it over quietly&hellip;'; }
     } else {
       var left = s.left < 0 ? 'no limit' : s.left + ' left';
       main = '&ldquo;' + esc(s.clue.word) + '&rdquo; &middot; ' + s.clue.n;
-      sub = mine ? (me.clue ? 'Your team is guessing (' + left + '). Keep a poker face!' : 'Tap a word, then tap it again to reveal (' + left + ')') : tm.name + ' is guessing (' + left + ')';
+      sub = mine ? (me.clue ? 'Your team is guessing (' + left + '). Keep a poker face!' : 'Pick a word, then press REVEAL (' + left + ')') : tm.name + ' is guessing (' + left + ')';
     }
     $('statusMain').innerHTML = main;
     $('statusSub').innerHTML = sub;
@@ -193,7 +208,10 @@
     if (giving && !wasMine) { $('clueWord').value = ''; num = 1; paintNums(); buzz([60, 60, 60]); SFX.play('myturn'); }
     if (guess && !wasMine) { buzz([60, 60, 60]); SFX.play('myturn'); }
     wasMine = giving || guess;
-    $('passBtn').style.display = guess ? 'block' : 'none';
+    $('revealBtn').style.display = guess && pick >= 0 ? 'block' : 'none';
+    if (pick >= 0) $('revealBtn').innerHTML = 'REVEAL &ldquo;' + esc(s.board[pick].w.toUpperCase()) + '&rdquo;';
+    $('passBtn').style.display = guess && pick < 0 ? 'block' : 'none';
+    $('nextBtn').style.display = s.phase === 'over' && me.isHost ? 'block' : 'none';
     $('actNote').innerHTML = '';
     if ($('hostMenu').className.indexOf('on') >= 0) renderMenu();
   }
