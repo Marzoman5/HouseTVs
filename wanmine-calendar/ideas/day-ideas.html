@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full day and other days: four ideas</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,"Segoe UI",Arial,sans-serif;background:#dfe3e1;color:#14211d;padding:24px 16px 48px}
+main{max-width:1500px;margin:auto}
+h1{font-size:26px;line-height:1.2}
+.lead{font-size:17px;line-height:1.5;max-width:70ch;margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:36px 32px}
+h2{font-size:20px;margin-bottom:4px}
+.idea p{font-size:16px;line-height:1.45;max-width:62ch;margin-bottom:14px;min-height:4.4em}
+svg{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 7px #20302b;font-family:Roboto,"Segoe UI",Arial,sans-serif;user-select:none}
+.tap{cursor:pointer}
+.tap:focus-visible{outline:5px solid #e39a1b;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Full day and other days: four ideas</h1>
+<p class="lead">Drawings with made-up events, set at 10:20 on a Wednesday morning. Tap the screens in 3 and 4 to try them. They return to today by themselves after 20 seconds.</p>
+<div class="grid">
+<section class="idea"><h2>1. What is left today</h2><p>No touching. Shows up to three things still to come, next one first. Finished things disappear, so nobody gets ready for something that is over.</p><svg id="i1" viewBox="0 0 1078 674" role="img"></svg></section>
+<section class="idea"><h2>2. Morning, afternoon, evening</h2><p>No touching. The whole day in three fixed rows, and the row for now is filled in. Always looks the same, but has the most to read.</p><svg id="i2" viewBox="0 0 1078 674" role="img"></svg></section>
+<section class="idea"><h2>3. One big Tomorrow button</h2><p>Today's screen plus a single button. Tomorrow turns blue and says "This is tomorrow", so it can't pass for today.</p><svg id="i3" viewBox="0 0 1078 674" role="img"></svg></section>
+<section class="idea"><h2>4. Touch anywhere for the next day</h2><p>The whole screen is the button, so no aiming. Each touch moves one day ahead, up to six days. Easiest on hands, but a stray touch also changes the day.</p><svg id="i4" viewBox="0 0 1078 674" role="img"></svg></section>
+</div>
+</main>
+<script>
+const INK='#14211d',GREEN='#14463a',PAPER='#fffdf5',BLUE='#1d3f72',SKY='#e4eefb';
+const T=(s,x,y,z,o={})=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${o.w||700}" fill="${o.c||INK}" text-anchor="${o.a||'middle'}">${s}</text>`;
+const R=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="${c}" ${o}/>`;
+const bg=c=>`<rect width="1078" height="674" fill="${c}"/>`;
+const days=[
+ ['Wednesday','December 30',[['11:00','Eye doctor'],['3:00','Sarah visits'],['6:00','Dinner with Joe']]],
+ ['Thursday','December 31',[['2:00','Haircut']]],
+ ['Friday','January 1',[]],
+ ['Saturday','January 2',[['12:00','Lunch with Sarah'],['4:00','Church']]],
+ ['Sunday','January 3',[]],
+ ['Monday','January 4',[['11:00','Doctor visit']]],
+ ['Tuesday','January 5',[['9:00','Exercise class']]]];
+const el=id=>document.getElementById(id);
+
+el('i1').innerHTML=bg(PAPER)+T('Wednesday Morning',539,98,82)+T('10:20',539,212,112)+
+ days[0][2].map(([t,n],i)=>{const y=250+i*136,on=i==0;return R(48,y,982,120,on?GREEN:'#e6ece4')+T(t,270,y+80,60,{a:'end',c:on?'#fff':GREEN})+T(n,310,y+80,60,{a:'start',c:on?'#fff':INK})}).join('');
+
+el('i2').innerHTML=bg(PAPER)+T('Wednesday',48,104,92,{a:'start'})+T('10:20',1030,104,92,{a:'end'})+
+ [['Morning','Eye doctor','11:00'],['Afternoon','Sarah visits','3:00'],['Evening','Dinner with Joe','6:00']].map(([p,n,t],i)=>{const y=146+i*170,on=i==0;
+ return R(48,y,982,152,on?GREEN:'#e6ece4')+T(p,80,y+94,52,{a:'start',c:on?'#fff':GREEN})+T(n,360,y+68,52,{a:'start',c:on?'#fff':INK})+T('at '+t,360,y+124,44,{a:'start',w:500,c:on?'#fff':INK})}).join('');
+
+const list=(d,y0,c)=>d[2].length?d[2].map(([t,n],i)=>R(48,y0+i*112,982,98,'#fff')+T(t,250,y0+68+i*112,52,{a:'end',c})+T(n,290,y0+68+i*112,52,{a:'start'})).join(''):T('Nothing planned',539,y0+130,72,{c});
+const today3=()=>bg(PAPER)+T('Wednesday',539,132,132)+T('10:20 in the morning',539,226,68,{c:GREEN})+
+ R(48,266,982,180,GREEN)+T('Eye doctor',539,342,60,{c:'#fff'})+T('Today at 11:00',539,416,56,{c:'#fff'})+
+ R(48,474,982,164,PAPER,`stroke="${BLUE}" stroke-width="8"`)+T('See tomorrow',539,580,76,{c:BLUE});
+const other=(d,label,foot)=>bg(SKY)+`<rect width="1078" height="92" fill="${BLUE}"/>`+T(label,539,64,54,{c:'#fff'})+T(d[0],539,196,104,{c:BLUE})+list(d,228,BLUE)+foot;
+
+function screen(id,draw,next){let n=0,timer;const s=el(id);s.classList.add('tap');s.tabIndex=0;s.setAttribute('role','button');
+ const show=()=>{s.innerHTML=draw(n);s.setAttribute('aria-label',n?'Showing '+days[n][0]+'. Touch to change.':'Showing today. Touch to change.');clearTimeout(timer);if(n)timer=setTimeout(()=>{n=0;show()},20000)};
+ const go=()=>{n=next(n);show()};s.onclick=go;s.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}};show();s.go=k=>{n=k;show()}}
+screen('i3',n=>n?other(days[1],'This is tomorrow',R(48,560,982,96,GREEN)+T('Back to today',539,626,56,{c:'#fff'})):today3(),n=>n?0:1);
+screen('i4',n=>n?other(days[n],n==1?'This is tomorrow':'In '+n+' days',T('Touch for the next day',539,640,44,{c:BLUE,w:500})):
+ bg(PAPER)+T('Wednesday',539,136,132)+T('10:20 in the morning',539,234,72,{c:GREEN})+R(48,290,982,220,GREEN)+T('Eye doctor',539,386,72,{c:'#fff'})+T('Today at 11:00',539,470,64,{c:'#fff'})+T('Touch to see tomorrow',539,606,56,{c:BLUE}),n=>(n+1)%7);
+if(location.hash=='#other'){el('i3').go(1);el('i4').go(3)}
+</script>
+</body>
+</html>
