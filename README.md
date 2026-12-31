@@ -96,3 +96,8 @@ via this bridge — use named scenes instead.
 - `config.json` and `token.json` are gitignored (they hold your LAN/TV specifics).
 - Pairing requires a one-time **Allow** on the TV screen; it cannot be automated.
 - Channel keys only do something when the TV is on its own tuner source.
+
+## Also in this repo
+
+- [`wanmine-calendar/`](wanmine-calendar/README.md): a very simple day-and-next-event screen for a Wanmine
+  Android wall calendar, with setup, debugging and known problems.

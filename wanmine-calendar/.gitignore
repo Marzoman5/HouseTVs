@@ -1,0 +1,7 @@
+local.env
+calendar-link.txt
+build/
+*.png
+*.apk
+*.ics
+calendar-backup*/
